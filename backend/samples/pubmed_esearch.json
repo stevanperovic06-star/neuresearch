@@ -1,0 +1,20 @@
+{
+  "header": {
+    "type": "esearch",
+    "version": "0.3"
+  },
+  "esearchresult": {
+    "count": "4528",
+    "retmax": "5",
+    "retstart": "0",
+    "idlist": [
+      "42880082",
+      "42828843",
+      "42805307",
+      "42772054",
+      "42914900"
+    ],
+    "translationset": [],
+    "querytranslation": "\"Parkinson Disease\"[MeSH Terms] AND \"2025/11/09 00:00\":\"3000/01/01 05:00\"[Date - Publication]"
+  }
+}

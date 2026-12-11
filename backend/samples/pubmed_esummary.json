@@ -1,0 +1,706 @@
+{
+  "header": {
+    "type": "esummary",
+    "version": "0.3"
+  },
+  "result": {
+    "uids": [
+      "42880082",
+      "42828843",
+      "42805307",
+      "42772054",
+      "42914900"
+    ],
+    "42880082": {
+      "uid": "42880082",
+      "pubdate": "2027 Mar",
+      "epubdate": "2026 Oct 12",
+      "source": "Biomaterials",
+      "authors": [
+        {
+          "name": "Qin Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Xu J",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Boyer C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Prince S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Kang H",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Akhtar M",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Wang Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Huang R",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Huang R",
+      "title": "Regulating the iron-ROS cycle via electronic structure-engineered nanoregulators for Parkinson's disease therapy.",
+      "sorttitle": "regulating the iron ros cycle via electronic structure engineered nanoregulators for parkinson s disease therapy",
+      "volume": "338",
+      "issue": "Pt B",
+      "pages": "124694",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "8100316",
+      "issn": "0142-9612",
+      "essn": "1878-5905",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "256",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "42880082"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.biomaterials.2026.124694"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0142-9612(26)00718-0"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2026/06/29 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2026/09/14 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2026/10/10 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2026/11/04 23:27"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2026/10/15 23:30"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2026/10/15 20:01"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Biomaterials",
+      "elocationid": "doi: 10.1016/j.biomaterials.2026.124694",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2027/03/01 00:00",
+      "sortfirstauthor": "Qin Y",
+      "vernaculartitle": ""
+    },
+    "42828843": {
+      "uid": "42828843",
+      "pubdate": "2027 Mar",
+      "epubdate": "2026 Sep 30",
+      "source": "Biomaterials",
+      "authors": [
+        {
+          "name": "Zhang XL",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Yang Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Zhang Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Liu YC",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Zhou MZ",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Chen C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Tao YT",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Zhang QT",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Liu MX",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Liu MX",
+      "title": "Near-infrared photocatalytic oral microalgae-carbon nitride-based nanozyme ameliorate Parkinson's disease via suppressing gut microbiota-indole-3-lactic acid-brain axis-mediated neuroinflammation.",
+      "sorttitle": "near infrared photocatalytic oral microalgae carbon nitride based nanozyme ameliorate parkinson s disease via suppressing gut microbiota indole 3 lactic acid brain axis mediated neuroinflammation",
+      "volume": "338",
+      "issue": "Pt A",
+      "pages": "124642",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "8100316",
+      "issn": "0142-9612",
+      "essn": "1878-5905",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "256",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "42828843"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.biomaterials.2026.124642"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0142-9612(26)00666-6"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2026/06/20 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2026/09/05 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2026/09/20 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2026/10/29 23:28"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2026/10/04 00:33"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2026/10/03 18:03"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Biomaterials",
+      "elocationid": "doi: 10.1016/j.biomaterials.2026.124642",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2027/03/01 00:00",
+      "sortfirstauthor": "Zhang XL",
+      "vernaculartitle": ""
+    },
+    "42805307": {
+      "uid": "42805307",
+      "pubdate": "2027 Feb 4",
+      "epubdate": "2026 Sep 28",
+      "source": "Behav Brain Res",
+      "authors": [
+        {
+          "name": "Ren J",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Wu Z",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Zhu B",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Jin Q",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Lin Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Zhang Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Chen Z",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Li J",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Xie X",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Yang D",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ye Z",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Ye Z",
+      "title": "Thalamic volume is associated with dopaminergic degeneration and depressive symptoms in Parkinson's disease.",
+      "sorttitle": "thalamic volume is associated with dopaminergic degeneration and depressive symptoms in parkinson s disease",
+      "volume": "517",
+      "issue": "",
+      "pages": "116506",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "8004872",
+      "issn": "0166-4328",
+      "essn": "1872-7549",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "256",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "42805307"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.bbr.2026.116506"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0166-4328(26)00482-1"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2026/04/27 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2026/07/28 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2026/09/26 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2026/11/02 23:28"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2026/09/28 23:28"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2026/09/28 19:29"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Behavioural brain research",
+      "elocationid": "doi: 10.1016/j.bbr.2026.116506",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2027/02/04 00:00",
+      "sortfirstauthor": "Ren J",
+      "vernaculartitle": ""
+    },
+    "42772054": {
+      "uid": "42772054",
+      "pubdate": "2027 Feb 1",
+      "epubdate": "2026 Sep 16",
+      "source": "Talanta",
+      "authors": [
+        {
+          "name": "Usmani MW",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Rahim A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Farid F",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Mahmoud ERI",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Hayat A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Wang J",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Wang J",
+      "title": "Next-generation optical biosensors for ultra-early detection of Alzheimer's and Parkinson's diseases: Recent advances, challenges, and future perspectives.",
+      "sorttitle": "next generation optical biosensors for ultra early detection of alzheimer s and parkinson s diseases recent advances challenges and future perspectives",
+      "volume": "312",
+      "issue": "Pt C",
+      "pages": "130609",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "2984816R",
+      "issn": "0039-9140",
+      "essn": "1873-3573",
+      "pubtype": [
+        "Journal Article",
+        "Review"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "256",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "42772054"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.talanta.2026.130609"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0039-9140(26)01265-8"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2026/07/06 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2026/08/16 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2026/08/31 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2026/10/06 23:29"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2026/09/22 23:33"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2026/09/22 18:06"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Talanta",
+      "elocationid": "doi: 10.1016/j.talanta.2026.130609",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2027/02/01 00:00",
+      "sortfirstauthor": "Usmani MW",
+      "vernaculartitle": ""
+    },
+    "42914900": {
+      "uid": "42914900",
+      "pubdate": "2027 Jan 15",
+      "epubdate": "2026 Oct 22",
+      "source": "Biosens Bioelectron",
+      "authors": [
+        {
+          "name": "Geng H",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Li S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Liang C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Min S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Sun X",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Peng Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ding S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Wang Z",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Liu Y",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Liu Q",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Xu T",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Xu T",
+      "title": "An artifact-resilient multimodal bioelectronic patch for monitoring biochemical and motor states in Parkinson's disease.",
+      "sorttitle": "artifact resilient multimodal bioelectronic patch for monitoring biochemical and motor states in parkinson s disease",
+      "volume": "316",
+      "issue": "",
+      "pages": "119363",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "9001289",
+      "issn": "0956-5663",
+      "essn": "1873-4235",
+      "pubtype": [
+        "Journal Article"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "256",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "42914900"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.bios.2026.119363"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0956-5663(26)00996-6"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2026/09/05 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2026/10/16 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2026/10/22 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2026/11/01 23:27"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2026/10/23 23:31"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2026/10/23 18:25"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Biosensors & bioelectronics",
+      "elocationid": "doi: 10.1016/j.bios.2026.119363",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2027/01/15 00:00",
+      "sortfirstauthor": "Geng H",
+      "vernaculartitle": ""
+    }
+  }
+}

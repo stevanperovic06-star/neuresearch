@@ -1,0 +1,299 @@
+INFO:     127.0.0.1:49363 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49443 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49443 - "GET /styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49443 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49443 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49447 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49444 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /studije.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT06730074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT06241924 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07455760 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07488026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07330258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07776340 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07685444 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT06858176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT05934747 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07637955 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT05603715 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT06339398 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07804381 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT04114994 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT05101161 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT06874803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07193303 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07114354 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT05908266 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies?disease=parkinson&page=1&page_size=20&phase=PHASE1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49469 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49470 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49470 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49525 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49525 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49470 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49470 - "GET /istrazivanja.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49470 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49525 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49525 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=epilepsy&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=migraine&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=stroke&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=alzheimer&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=multiple-sclerosis&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /dashboard.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49562 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49562 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49562 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49569 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49569 - "GET /api/stats/parkinson HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49580 - "GET /o-projektu.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49580 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49581 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49596 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49596 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /studije.html?slug=stroke HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies?disease=stroke&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT04130503 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT05746260 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06822140 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07891390 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT05887440 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07519317 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07599904 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07111806 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07407023 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06881420 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07656025 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06533176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06759558 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07139132 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07740668 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07644247 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06538974 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07120568 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT06810817 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49581 - "GET /api/studies/NCT07119021 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49600 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49601 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49628 - "GET /studije.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49628 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49628 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49628 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06730074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06241924 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07455760 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07488026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07330258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07776340 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07685444 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06858176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05934747 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07637955 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05603715 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06339398 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07804381 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT04114994 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05101161 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06874803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07193303 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07114354 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05908266 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies?disease=parkinson&page=1&page_size=20&region=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06730074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06241924 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07455760 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07488026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07330258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07776340 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07685444 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06858176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05934747 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07637955 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05603715 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06339398 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07804381 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT04114994 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05101161 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT06874803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07193303 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT07114354 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies/NCT05908266 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /api/studies?disease=parkinson&page=1&page_size=20&region=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49629 - "GET /istrazivanja.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49629 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49630 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49630 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49631 - "GET /o-projektu.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49631 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49646 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49646 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49647 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49647 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49646 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49650 - "GET /istrazivanja.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49650 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /studije.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49651 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT06730074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT06241924 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07455760 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07488026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07330258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07776340 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07685444 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT06858176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT05934747 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07637955 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT05603715 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT06339398 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07804381 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT04114994 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT05101161 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT06874803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07193303 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT07114354 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/studies/NCT05908266 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49651 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49653 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49663 - "GET /istrazivanja.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49663 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49670 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49670 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49663 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49663 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49663 - "GET /dashboard.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49663 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/stats/parkinson HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49673 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /studije.html?slug=epilepsy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies?disease=epilepsy&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07102524 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07723963 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06975800 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06944171 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07885826 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07594652 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06057233 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06772194 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07075380 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07051629 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07110688 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT03822741 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06016686 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06855901 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07876102 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT04559919 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06383689 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT06059157 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT07147309 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/studies/NCT04289467 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49673 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /studije.html?slug=migraine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies?disease=migraine&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT06016465 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07857109 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT05337033 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07184008 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07191145 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07847528 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07479212 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT06810505 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT06628921 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT04743141 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT05334927 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT05711394 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07348783 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT06432127 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07437313 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT05675189 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07568496 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT05814497 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT06617832 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/studies/NCT07841509 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /istrazivanja.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49675 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49676 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49676 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49677 - "GET /api/articles?disease=multiple-sclerosis&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49677 - "GET /api/articles?disease=stroke&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49678 - "GET /dashboard.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49678 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /api/stats/parkinson HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /o-projektu.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49679 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52461 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52461 - "GET /styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52462 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:52462 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52463 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52461 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52506 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52506 - "GET /styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52506 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52506 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52507 - "GET /studije.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT06730074 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT06241924 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07455760 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07550374 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07488026 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07330258 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07776340 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07685444 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT06858176 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT05934747 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07637955 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT05603715 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT06339398 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07804381 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT04114994 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT05101161 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT06874803 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07193303 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT07114354 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/studies/NCT05908266 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /istrazivanja.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "GET /api/articles?disease=parkinson&page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "GET /dashboard.html HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52526 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/diseases HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52507 - "GET /api/stats/parkinson HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52530 - "GET /api/stats/multiple-sclerosis HTTP/1.1" 200 OK

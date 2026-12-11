@@ -1,0 +1,32 @@
+2026-11-09 14:18:22,828 INFO neuresearch.collect == parkinson ==
+C:\Users\Stevan\neuresearch\backend\app\collector\run.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  run.finished_at = datetime.utcnow()
+2026-11-09 14:19:17,369 INFO neuresearch.collect == alzheimer ==
+2026-11-09 14:19:55,088 INFO neuresearch.collect == multiple-sclerosis ==
+2026-11-09 14:20:29,974 INFO neuresearch.collect == epilepsy ==
+2026-11-09 14:20:55,693 INFO neuresearch.collect == stroke ==
+2026-11-09 14:21:09,969 WARNING neuresearch.http Greška pri https://clinicaltrials.gov/api/v2/studies: 400 Client Error: Bad Request for url: https://clinicaltrials.gov/api/v2/studies?query.cond=Stroke&filter.overallStatus=RECRUITING%2CNOT_YET_RECRUITING&pageSize=100&countTotal=true&format=json&pageToken=ZVNj7o2Elu8o3lpyCMqxo7LumpOQJJxsbfOg3vMW (pokušaj 1)
+2026-11-09 14:21:19,089 WARNING neuresearch.http Greška pri https://clinicaltrials.gov/api/v2/studies: 400 Client Error: Bad Request for url: https://clinicaltrials.gov/api/v2/studies?query.cond=Stroke&filter.overallStatus=RECRUITING%2CNOT_YET_RECRUITING&pageSize=100&countTotal=true&format=json&pageToken=ZVNj7o2Elu8o3lpyCMqxo7LumpOQJJxsbfOg3vMW (pokušaj 2)
+2026-11-09 14:21:23,038 WARNING neuresearch.http Greška pri https://clinicaltrials.gov/api/v2/studies: 400 Client Error: Bad Request for url: https://clinicaltrials.gov/api/v2/studies?query.cond=Stroke&filter.overallStatus=RECRUITING%2CNOT_YET_RECRUITING&pageSize=100&countTotal=true&format=json&pageToken=ZVNj7o2Elu8o3lpyCMqxo7LumpOQJJxsbfOg3vMW (pokušaj 3)
+2026-11-09 14:21:27,042 ERROR neuresearch.collect Greška u clinicaltrials:active:stroke
+Traceback (most recent call last):
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\run.py", line 22, in _run_one
+    records = fn(db)
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\run.py", line 48, in <lambda>
+    lambda db, d=d: clinicaltrials.collect_active(db, d),
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\clinicaltrials.py", line 91, in collect_active
+    for page in _iter_pages(params):
+                ~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\clinicaltrials.py", line 31, in _iter_pages
+    r = http.get(BASE, params=p)
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\http.py", line 30, in get
+    raise last_exc
+  File "C:\Users\Stevan\neuresearch\backend\app\collector\http.py", line 23, in get
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Stevan\neuresearch\backend\.venv\Lib\site-packages\requests\models.py", line 1024, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://clinicaltrials.gov/api/v2/studies?query.cond=Stroke&filter.overallStatus=RECRUITING%2CNOT_YET_RECRUITING&pageSize=100&countTotal=true&format=json&pageToken=ZVNj7o2Elu8o3lpyCMqxo7LumpOQJJxsbfOg3vMW
+2026-11-09 14:22:03,396 INFO neuresearch.collect == migraine ==
+2026-11-09 14:22:23,089 INFO neuresearch.collect Gotovo.

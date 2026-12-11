@@ -1,0 +1,23 @@
+:root {
+  --bg: #060912;
+  --surface: rgba(18, 26, 46, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eaf0fa;
+  --text-muted: #a9b4c8;
+  --cyan: #4fd1ff;
+  --violet: #8b7cff;
+  --amber: #ffb86b;
+  --radius-card: 20px;
+  --radius-btn: 12px;
+}
+html { font-size: 18px; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--cyan); }
+.container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 24px; }
+.logo { font-weight: 500; font-size: 1.4rem; }
+.logo b:first-of-type { color: var(--cyan); font-weight: 700; }
+.logo b:last-of-type { font-weight: 700; background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.muted { color: var(--text-muted); }
