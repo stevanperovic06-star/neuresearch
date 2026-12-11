@@ -3,7 +3,7 @@
 ## Faza 1 – kostur i objava (u toku)
 Urađeno:
 - Backend: `psycopg`, pretvaranje `postgres://` prefiksa, `pool_pre_ping`, CORS regex za Vercel, `GET /`, `GET /api/health` (bez baze), scheduler samo uz `ENABLE_SCHEDULER=true`, `/api/admin/collect` vraća 202, `seed_demo.py`, testovi (3).
-- Backend ide na Vercel (projekat `neuresearch-api`, Root Directory `backend`, `backend/api/index.py` + `backend/vercel.json`) umjesto Rendera, po odluci korisnika; `render.yaml` obrisan. Workflow: `.github/workflows/collect.yml`.
+- Backend ide na Vercel (projekat `neuresearch-api`, Root Directory `backend`, `backend/index.py`) umjesto Rendera, po odluci korisnika; `render.yaml` obrisan. Workflow: `.github/workflows/collect.yml`.
 - Frontend prebačen na React + Vite (stari HTML obrisan): `vercel.json`, `api.js` (VITE_API_URL, 3 pokušaja, timeout 70 s), `ServerWaking`, tokeni.
 - Obrisan ARHITEKTURA.md i stari HTML frontend.
 

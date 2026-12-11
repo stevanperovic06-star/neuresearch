@@ -1,0 +1,7 @@
+2026-12-11 22:56:01,324 INFO neuresearch.collect == parkinson ==
+C:\Users\Stevan\neuresearch\backend\app\collector\run.py:30: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  run.finished_at = datetime.utcnow()
+2026-12-11 22:58:59,157 INFO neuresearch.collect == alzheimer ==
+2026-12-11 23:01:53,606 INFO neuresearch.collect == multiple-sclerosis ==
+2026-12-11 23:04:20,196 INFO neuresearch.collect == epilepsy ==
+2026-12-11 23:06:15,344 INFO neuresearch.collect == stroke ==
