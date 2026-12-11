@@ -1,85 +1,29 @@
-from datetime import datetime
-from pydantic import BaseModel
+from typing import Literal
+from pydantic import BaseModel, Field
+
+Role = Literal["patient", "family", "doctor", "student"]
+Area = Literal["me", "region", "europe", "world"]
+Section = Literal["new_approved", "investigational", "participation", "knowledge", "practice"]
 
 
-class DiseaseOut(BaseModel):
-    slug: str
-    name_me: str
-    active_studies: int = 0
-    articles: int = 0
+class RecommendationIn(BaseModel):
+    """Filteri korisnika. Obrađuju se samo u memoriji; ne čuvaju se i ne loguju."""
+    role: Role
+    disease: str
+    subtype: str | None = None
+    sex: Literal["male", "female"] | None = None
+    age: int | None = Field(default=None, ge=0, le=110)
+    area: Area | None = None
+    country: str | None = None
+    interests: list[Section] | None = None
+    categories: list[str] | None = None
+    phases: list[Literal["PHASE1", "PHASE2", "PHASE3", "PHASE4"]] | None = None
+    start: Literal["now", "soon"] | None = None
+    novelty: Literal["30d", "3m", "1y"] | None = None
+    source_types: list[Literal["guideline", "meta-analysis", "rct", "case-report", "preprint"]] | None = None
 
 
-class StudyLocationOut(BaseModel):
-    facility: str = ""
-    city: str = ""
-    country: str = ""
-    lat: float | None = None
-    lon: float | None = None
-
-    class Config:
-        from_attributes = True
-
-
-class StudyOut(BaseModel):
-    nct_id: str
-    title: str
-    summary: str
-    status: str
-    phases: list[str] = []
-    start_date: str = ""
-    sponsor: str = ""
-    min_age: str = ""
-    max_age: str = ""
-    sex: str = ""
-    url: str
-
-    class Config:
-        from_attributes = True
-
-
-class StudyDetailOut(StudyOut):
-    eligibility: str = ""
-    locations: list[StudyLocationOut] = []
-
-
-class ArticleOut(BaseModel):
-    pmid: str
-    title: str
-    journal: str = ""
-    pub_date: str = ""
-    authors: list[str] = []
-    abstract: str = ""
-    doi: str = ""
-    url: str
-
-    class Config:
-        from_attributes = True
-
-
-class Paginated(BaseModel):
-    page: int
-    page_size: int
-    total: int
-
-
-class StudiesPage(Paginated):
-    items: list[StudyOut]
-
-
-class ArticlesPage(Paginated):
-    items: list[ArticleOut]
-
-
-class StatsOut(BaseModel):
-    by_year: dict[int, int]
-    by_phase: dict[str, int]
-    by_country: list[tuple[str, int]]
-    top_terms: list[tuple[str, int]]
-
-
-class RunStatus(BaseModel):
-    source: str
-    finished_at: datetime | None
-    status: str
-    records: int
-    error: str = ""
+class FeedbackIn(BaseModel):
+    item_type: Literal["study", "medicine", "article"]
+    item_id: str = Field(min_length=1, max_length=64)
+    useful: bool

@@ -48,11 +48,17 @@ def parse_medicine(rec: dict) -> dict:
         # "Opinion" + pozitivno mišljenje CHMP-a = čeka odluku Evropske komisije (pravilo T7)
         "status": "Opinion (positive)" if rec.get("medicine_status") == "Opinion" and rec.get("opinion_status") == "Positive"
         else rec.get("medicine_status", "") or "",
-        "decision_date": normalize_date(rec.get("european_commission_decision_date")),
+        # datum PRVOG odobrenja; `european_commission_decision_date` je datum posljednje odluke (i izmjena),
+        # pa bi stari lijekovi izgledali kao novi
+        "decision_date": normalize_date(rec.get("marketing_authorisation_date")
+                                        or rec.get("european_commission_decision_date")),
         "is_orphan": (rec.get("orphan_medicine") or "").lower() == "yes",
         "category": medicine_category(rec),
         "url": rec.get("medicine_url", "") or "",
     }
+
+
+PARSER_VERSION = "v2"   # promijeni kad se promijeni obrada, da se isti fajl ponovo obradi
 
 
 def _state(db: Session, key: str) -> SourceState:
@@ -71,7 +77,7 @@ def collect(db: Session) -> int:
 
     raw, digest = _download(MEDICINES_URL)
     state = _state(db, "ema_medicines_sha256")
-    if state.value != digest:
+    if state.value != digest + PARSER_VERSION:
         for rec in json.loads(raw)["data"]:
             if rec.get("category") != "Human" or not rec.get("ema_product_number"):
                 continue
@@ -93,7 +99,7 @@ def collect(db: Session) -> int:
                 if db.get(MedicineDisease, (data["ema_id"], d.id)) is None:
                     db.add(MedicineDisease(ema_id=data["ema_id"], disease_id=d.id))
             saved += 1
-        state.value = digest
+        state.value = digest + PARSER_VERSION
         db.commit()
 
     raw, digest = _download(ORPHANS_URL)

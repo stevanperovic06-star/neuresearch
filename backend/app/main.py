@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .db import init_db
 from .scheduler import start_scheduler
-from .routers import diseases, studies, articles, stats, admin
+from .routers import diseases, studies, articles, stats, admin, recommendations, public
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
@@ -54,3 +54,5 @@ app.include_router(studies.router)
 app.include_router(articles.router)
 app.include_router(stats.router)
 app.include_router(admin.router)
+app.include_router(recommendations.router)
+app.include_router(public.router)

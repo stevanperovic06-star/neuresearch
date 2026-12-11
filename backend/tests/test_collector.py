@@ -66,3 +66,9 @@ def test_parse_ema_sample_and_positive_opinion():
 def test_ema_keyword_match_is_whole_word():
     assert matches("Treatment of CIDP in adults", ["cidp"])
     assert not matches("acidpro something", ["cidp"])
+
+
+def test_decision_date_is_first_authorisation_not_latest_procedure():
+    rec = {"ema_product_number": "EMEA/H/C/1", "marketing_authorisation_date": "18/12/2020",
+           "european_commission_decision_date": "08/10/2026"}
+    assert parse_medicine(rec)["decision_date"] == "2020-12-18"
