@@ -1,0 +1,482 @@
+{
+ "totalCount": 6,
+ "studies": [
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT05959239",
+     "orgStudyIdInfo": {
+      "id": "TB006 EA Compassionate Use"
+     },
+     "organization": {
+      "fullName": "TrueBinding, Inc.",
+      "class": "INDUSTRY"
+     },
+     "briefTitle": "TB006 Expanded Access (EA) Compassionate Use",
+     "officialTitle": "Expanded Access With TB006 Treatment in Adults With Alzheimer's Disease and Related Dementias"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-12",
+     "overallStatus": "AVAILABLE",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "studyFirstSubmitDate": "2023-07-14",
+     "studyFirstSubmitQcDate": "2023-07-14",
+     "studyFirstPostDateStruct": {
+      "date": "2023-07-25",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2024-12-05",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-12-09",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "TrueBinding, Inc.",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This is an open-label, expanded access, compassionate use treatment protocol of TB006 treatment in participants who meet clinical diagnostic criteria for Alzheimer's disease (AD). Participants will receive TB006 at a dose of 4,000 milligrams (mg) intravenous (IV) over 1 hour every 28 days \u00b1 5 days.",
+     "detailedDescription": "A participant's physician who is interested in participating in this program will need to go to the company's website for further information and application forms."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Alzheimer Disease"
+     ],
+     "keywords": [
+      "Alzheimer's Disease",
+      "Related Dementias",
+      "Expanded Access",
+      "TB006"
+     ]
+    },
+    "designModule": {
+     "studyType": "EXPANDED_ACCESS",
+     "expandedAccessTypes": {
+      "treatment": true
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "TB006",
+       "description": "TB006 will be provided as single-use injectable glass vials."
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion criteria:\n\n* Male and/or female participants \\> 55 years of age at the time of signing the informed consent.\n* The participant is diagnosed with symptomatic AD or related dementia, meeting the clinical criteria for AD with an estimated or actual Mini-Mental State Examination (MMSE) score or 24 or less. All other medical conditions are stable and well managed. Clinical diagnosis of AD is consistent with the following:\n\n  1. Probable AD, according to National Institute of Neurological and Communicative Disorders and Stroke - Alzheimer's Disease and Related Disorder Association (NINCDS-ADRDA).\n  2. Meets the Diagnostic and Statistical Manual of Mental Disorders Fifth Edition (DSM 5) - Criteria for Major Neurocognitive Disorder (previously dementia).\n* There must be clear documentation of the participant's declining cognitive and functional status, any and all treatments attempted, and response (or lack of) to treatments.\n* The participant is not able to receive any of the current anti-AD medicines either due to intolerance or contraindication(s); or the participant's dementia has persistently declined despite receiving maximum allowable or tolerated doses of current anti-AD medicines, including aducanumab and lecanemab.\n* The participant is unable or ineligible to enroll in another clinical trial for their condition. This is defined as:\n\n  1. No ongoing trial for which the participant may qualify.\n  2. An ongoing trial, but the participant does not qualify.\n  3. No ongoing trial site within 50 miles of the participant's home.\n* The investigator as well as the participant/caregiver must be informed of the potential risks and obligations of the program and decide whether the potential benefit outweighs the risk of receiving an investigational therapy based on the participant's medical history and program eligibility criteria. The participant, and/or, in the case of reduced decision-making capacity, the legally acceptable representative(s) consistent with national law and ethics approval is/are able to read, understand, and provide written informed consent.\n* Has one (or more) identified adult program partner who either lives with the participant or has sufficient contact to provide assessment of changes in participant behavior and function over time and information on safety and tolerability; is willing to provide written informed consent for his/her own participation; is able to read, understand, and speak the designated language at the clinic; agrees to accompany the participant to each program visit.\n* Able to comply with the program procedures, including the ability to travel to the named clinic for monthly visits.\n\nExclusion criteria:\n\n* Any clinically significant or uncontrolled medical condition, including but not limited to cardiovascular disease, respiratory disorder, malignancy, and hematology or clinical chemistry abnormality.\n* Has undergone major surgery or experienced trauma in the last 14 days.\n* Any condition or emergent intercurrent illness that, in the judgment of the investigator, could result in the risk of participation outweighing the potential benefit.\n* Unable to comply with this program protocol or has health concerns that may increase risk, in the opinion of the investigator.\n* Participated in a clinical trial with an investigation drug within the past 6 months.\n* Enrolled in a previous TB006 clinical trial and either did not complete the clinical trial or had a significant treatment-related Adverse event (AE) that could cause an undue risk.",
+     "sex": "ALL",
+     "minimumAge": "55 Years",
+     "stdAges": [
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Truebinding, Inc.",
+       "role": "CONTACT",
+       "phone": "650-847-1117",
+       "email": "info@truebinding.com"
+      }
+     ],
+     "overallOfficials": [
+      {
+       "name": "Truebinding, Inc.",
+       "affiliation": "TrueBinding, Inc.",
+       "role": "STUDY_DIRECTOR"
+      }
+     ]
+    },
+    "referencesModule": {
+     "seeAlsoLinks": [
+      {
+       "label": "Related Info",
+       "url": "https://truebinding.com/expanded-access"
+      }
+     ]
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-12-11"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D000544",
+       "term": "Alzheimer Disease"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D003704",
+       "term": "Dementia"
+      },
+      {
+       "id": "D001927",
+       "term": "Brain Diseases"
+      },
+      {
+       "id": "D002493",
+       "term": "Central Nervous System Diseases"
+      },
+      {
+       "id": "D009422",
+       "term": "Nervous System Diseases"
+      },
+      {
+       "id": "D024801",
+       "term": "Tauopathies"
+      },
+      {
+       "id": "D019636",
+       "term": "Neurodegenerative Diseases"
+      },
+      {
+       "id": "D019965",
+       "term": "Neurocognitive Disorders"
+      },
+      {
+       "id": "D001523",
+       "term": "Mental Disorders"
+      }
+     ]
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "C000715407",
+       "term": "TB006"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT03539380",
+     "orgStudyIdInfo": {
+      "id": "TRx-237-040"
+     },
+     "organization": {
+      "fullName": "TauRx Therapeutics Ltd",
+      "class": "INDUSTRY"
+     },
+     "briefTitle": "TRx0237 for the Treatment of Early and Mild-Moderate Alzheimer's Disease",
+     "officialTitle": "TRx0237 for the Treatment of Early and Mild-Moderate Alzheimer's Disease: Intermediate-Size Patient Population"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2024-09",
+     "overallStatus": "AVAILABLE",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "studyFirstSubmitDate": "2018-05-15",
+     "studyFirstSubmitQcDate": "2018-05-15",
+     "studyFirstPostDateStruct": {
+      "date": "2018-05-29",
+      "type": "ACTUAL"
+     },
+     "lastUpdateSubmitDate": "2024-09-25",
+     "lastUpdatePostDateStruct": {
+      "date": "2024-09-27",
+      "type": "ACTUAL"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "TauRx Therapeutics Ltd",
+      "class": "INDUSTRY"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "This is an expanded access program (EAP) for eligible participants. This program is designed to provide continued access to TRx0237 to individual patients with early and mild-moderate Alzheimer's disease who do not qualify for participation in an ongoing clinical trial. Eligible participants must have previously completed participation in a clinical trial of TRx0237 conducted by TauRx or have previously taken TRx0237 in a compassionate use program, among other criteria. Patients will be considered where a physician can demonstrate clinical benefit for a patient not meeting these criteria; in these cases, TauRx will consider participation of the patient on a case-by-case basis."
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Alzheimer Disease"
+     ]
+    },
+    "designModule": {
+     "studyType": "EXPANDED_ACCESS",
+     "nPtrsToThisExpAccNctId": 2,
+     "expandedAccessTypes": {
+      "intermediate": true
+     }
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "DRUG",
+       "name": "TRx0237",
+       "description": "Starting dose of TRx0237 16 mg/day (unless enrolled under earlier version of protocol and are on an established dose), with flexible dosing after 3 months (4-16 mg/day)"
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Early (encompassing Mild Cognitive Impairment) or mild to moderate Alzheimer's disease, as confirmed by a cognitive assessment\n* Clinical benefit of continued access to TRx0237 is expected to outweigh any perceived risk\n* Ability to travel to the named clinic for regularly scheduled visits.\n* The patient and/or his/her legal representative have been informed of the potential risks and obligations and have given written informed consent for continued treatment consistent with local requirements.\n* Not participating in a clinical trial of another investigational drug.\n* Has one (or more) identified adult study partner who either lives with the subject or has sufficient contact to provide assessment of changes in subject behavior and function over time and information on safety and tolerability; is willing to provide written informed consent for his/her own participation; is able to read, understand, and speak the designated language at the study site; agrees to accompany the subject to each study visit\n* A female patient of child-bearing potential must use adequate birth control (as defined by the protocol) for at least 90 days before beginning treatment and agree to continue its use whilst on treatment and for 30 days after the last dose of TRx0237.\n\nExclusion Criteria:\n\n* Swallowing difficulties which prevent taking the medication whole as instructed.\n* Unable to comply with this study protocol or has health concerns that may increase risk, in the opinion of the treating physician\n* Enrolled in a previous TRx0237 clinical trial and either did not complete the clinical trial, had a significant treatment-related adverse event that could cause an undue risk, or progressed to severe Alzheimer's disease\n* Use of drugs for which there is a warning or precaution in the labeling about methemoglobinemia at approved doses (e.g., dapsone, local anesthetics such as benzocaine used chronically, primaquine and related antimalarials)\n* Use of clozapine\n* Clinically significant cardiovascular disease\n* Clinically significant respiratory failure\n* History of clinically significant hematological abnormality or hemoglobin value (confirmed upon repeat) below age/sex appropriate laboratory lower limit of normal\n* Creatinine clearance \\<15 mL/min\n* Clinically significant alanine transaminase (3\u00d7the upper limit of normal \\[ULN\\]) and/or bilirubin (2\u00d7ULN) values",
+     "sex": "ALL",
+     "stdAges": [
+      "CHILD",
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    },
+    "contactsLocationsModule": {
+     "centralContacts": [
+      {
+       "name": "Sotereos Gates, PhD",
+       "role": "CONTACT",
+       "phone": "+44 (0) 7771 570707",
+       "email": "s.gates@taurx.com"
+      },
+      {
+       "name": "Diane Downie, PhD",
+       "role": "CONTACT",
+       "email": "d.downie@taurx.com"
+      }
+     ]
+    },
+    "referencesModule": {
+     "seeAlsoLinks": [
+      {
+       "label": "Sponsor website",
+       "url": "http://taurx.com"
+      }
+     ]
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-12-11"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D000544",
+       "term": "Alzheimer Disease"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D003704",
+       "term": "Dementia"
+      },
+      {
+       "id": "D001927",
+       "term": "Brain Diseases"
+      },
+      {
+       "id": "D002493",
+       "term": "Central Nervous System Diseases"
+      },
+      {
+       "id": "D009422",
+       "term": "Nervous System Diseases"
+      },
+      {
+       "id": "D024801",
+       "term": "Tauopathies"
+      },
+      {
+       "id": "D019636",
+       "term": "Neurodegenerative Diseases"
+      },
+      {
+       "id": "D019965",
+       "term": "Neurocognitive Disorders"
+      },
+      {
+       "id": "D001523",
+       "term": "Mental Disorders"
+      }
+     ]
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "C011010",
+       "term": "hydromethylthionine"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  },
+  {
+   "protocolSection": {
+    "identificationModule": {
+     "nctId": "NCT01435551",
+     "orgStudyIdInfo": {
+      "id": "ALZ2012JB"
+     },
+     "organization": {
+      "fullName": "Families To The Rescue",
+      "class": "OTHER"
+     },
+     "briefTitle": "Using Hypnotherapy For Dementia & Alzheimer's",
+     "officialTitle": "Phase 1 a One Year Study of Using Hypnotherapy to Control Beta-amyloid Buildup That Causes Alzheimer's & Dementia CANCELLED"
+    },
+    "statusModule": {
+     "statusVerifiedDate": "2016-02",
+     "overallStatus": "NO_LONGER_AVAILABLE",
+     "expandedAccessInfo": {
+      "hasExpandedAccess": false
+     },
+     "studyFirstSubmitDate": "2011-09-09",
+     "studyFirstSubmitQcDate": "2011-09-15",
+     "studyFirstPostDateStruct": {
+      "date": "2011-09-16",
+      "type": "ESTIMATED"
+     },
+     "lastUpdateSubmitDate": "2016-02-02",
+     "lastUpdatePostDateStruct": {
+      "date": "2016-02-04",
+      "type": "ESTIMATED"
+     }
+    },
+    "sponsorCollaboratorsModule": {
+     "responsibleParty": {
+      "type": "SPONSOR"
+     },
+     "leadSponsor": {
+      "name": "Families To The Rescue",
+      "class": "OTHER"
+     }
+    },
+    "descriptionModule": {
+     "briefSummary": "From the past research that has been done the investigators have learned that brain cells die \\& leave a deposit in the brain known as beta-amyloid. Since alzheimer's is a slow acting disease the natural immune system does not respond to this illness so this builds up in the brain. As it builds up it gets into the neurotransmitters in the brain causing more brain cells to die. As these buildups occur dementia sets in due to more of the brain dying \\& effects normal activity.\n\nSTUDY WAS CANCELLED\n\nHypnotherapy will be used to do the following things:\n\n* Increase the immune system\n* The immune system will begin to clean up the beta-amyloid buildup\n* That removes damage cells of the brain\n* Increase more blood flow to the brain\n* Allows the active brain cells to be trained to carry out daily activities\n\nSTUDY WAS CANCELLED",
+     "detailedDescription": "Hypnotherapy has been used for many things through the years. Today many doctors use it for their patients for operations when blood supply is low to control bleeding, pain for difficult dental work, mental issues \\& many other things.\n\nBack in the 1950's a doctor Wilhelm Reich was able to increase the immune system \\& tested it by blood samples. The immune system isn't sending enough white blood cells into the brain to clean up beta-amyloids. Using hypnotherapy could increase the white blood cells to the brain to clean up the damage.\n\nIn theory the primitive part of the brain ( 1%)job is to protect the body from harm. It does this by giving out a fight or flight response to the subconscious mind which is (88%) of our brain. Then the conscious mind controls the body to either fight or flight. Since Alzheimer's is such a slow moving disease the primitive part of the brain does not react because of the slow action. So the subconscious never gets the message that there's a disease in the brain so the body could fight it off.\n\nAs the immune system cleans up the beta-amyloid buildup the healthy neurotransmitters are able to function. Healthy brain cells can be retrained so the quality of life can be more normal.\n\nEXAMPLE:\n\n\\* If you imagine driving down the same path across a field day after day. Before to long the grass dies \\& ruts start to form. Next thing you know your auto is hitting high center. So you have to move over to keep from getting stuck in the ruts. The brain works in the same way. The person do things without thinking because that is how the brain has been trained. But the brain can be retrained to do the functions as it did before the illness.\n\nHypnotherapy session will be:\n\n* One hour long\n* one session per month for 9 months\n* 3 months free of any sessions to measure the effect\n\nSTUDY WAS CANCELLED"
+    },
+    "conditionsModule": {
+     "conditions": [
+      "Alzheimer Disease"
+     ],
+     "keywords": [
+      "Alzheimer",
+      "Dementia"
+     ]
+    },
+    "designModule": {
+     "studyType": "EXPANDED_ACCESS"
+    },
+    "armsInterventionsModule": {
+     "interventions": [
+      {
+       "type": "OTHER",
+       "name": "Hypnotherapy",
+       "description": "1 year study,1 hour session per month for 9 months, 3 remaining months evaluation",
+       "otherNames": [
+        "Hypnosis"
+       ]
+      }
+     ]
+    },
+    "eligibilityModule": {
+     "eligibilityCriteria": "Inclusion Criteria:\n\n* Diagnosed having Alzheimer\n* Under doctor's care\n\nExclusion Criteria:\n\n* Must be able to follow instructions",
+     "sex": "ALL",
+     "stdAges": [
+      "CHILD",
+      "ADULT",
+      "OLDER_ADULT"
+     ]
+    }
+   },
+   "derivedSection": {
+    "miscInfoModule": {
+     "versionHolder": "2026-12-11"
+    },
+    "conditionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D000544",
+       "term": "Alzheimer Disease"
+      },
+      {
+       "id": "D003704",
+       "term": "Dementia"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D001927",
+       "term": "Brain Diseases"
+      },
+      {
+       "id": "D002493",
+       "term": "Central Nervous System Diseases"
+      },
+      {
+       "id": "D009422",
+       "term": "Nervous System Diseases"
+      },
+      {
+       "id": "D024801",
+       "term": "Tauopathies"
+      },
+      {
+       "id": "D019636",
+       "term": "Neurodegenerative Diseases"
+      },
+      {
+       "id": "D019965",
+       "term": "Neurocognitive Disorders"
+      },
+      {
+       "id": "D001523",
+       "term": "Mental Disorders"
+      }
+     ]
+    },
+    "interventionBrowseModule": {
+     "meshes": [
+      {
+       "id": "D006990",
+       "term": "Hypnosis"
+      }
+     ],
+     "ancestors": [
+      {
+       "id": "D026441",
+       "term": "Mind-Body Therapies"
+      },
+      {
+       "id": "D000529",
+       "term": "Complementary Therapies"
+      },
+      {
+       "id": "D013812",
+       "term": "Therapeutics"
+      },
+      {
+       "id": "D011613",
+       "term": "Psychotherapy"
+      },
+      {
+       "id": "D004191",
+       "term": "Behavioral Disciplines and Activities"
+      }
+     ]
+    }
+   },
+   "hasResults": false
+  }
+ ],
+ "nextPageToken": "ZVNj7o2Elu8o3lp9Vc2uuLb-mpOQJJxtZPak3v0ckA"
+}

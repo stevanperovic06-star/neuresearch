@@ -195,3 +195,10 @@ class Feedback(Base):
     item_id: Mapped[str] = mapped_column(String(64), index=True)
     useful: Mapped[bool] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class SourceState(Base):
+    """Mali ključ-vrijednost za stanje izvora (npr. SHA-256 posljednjeg EMA fajla)."""
+    __tablename__ = "source_state"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[str] = mapped_column(Text, default="")

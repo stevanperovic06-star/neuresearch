@@ -1,106 +1,94 @@
-"""Parsiranje ClinicalTrials.gov API v2 odgovora i upis u bazu."""
+"""ClinicalTrials.gov API v2: tri prolaza po bolesti.
+1. aktivne studije (puni zapisi), 2. statistika svih studija (laka polja, inkrementalno),
+3. lijekovi dostupni prije odobrenja (EXPANDED_ACCESS)."""
 import time
-import re
 from typing import Iterable
 
 from sqlalchemy.orm import Session
 
 from . import http
-from ..models import Study, StudyLocation, StudyDisease, StudyStat, Disease
+from .dates import normalize_date, year_of, parse_age_years
+from ..knowledge.treatment_categories import categorize
+from ..models import Study, StudyLocation, StudyDisease, StudyStat, StudyIntervention, Disease
 
 BASE = "https://clinicaltrials.gov/api/v2/studies"
 PAGE_SLEEP = 0.5
-
-YEAR_RE = re.compile(r"(\d{4})")
-
-
-def _extract_year(date_str: str | None) -> int | None:
-    if not date_str:
-        return None
-    m = YEAR_RE.search(date_str)
-    return int(m.group(1)) if m else None
+ACTIVE = "RECRUITING,NOT_YET_RECRUITING"
+EXPANDED_ACCESS_FILTER = "AREA[StudyType]EXPANDED_ACCESS"  # probni poziv: radi; filter.overallStatus ne radi za EA
 
 
 def _iter_pages(params: dict) -> Iterable[dict]:
-    """Prolazak kroz sve stranice pomoću nextPageToken."""
-    page_token = None
+    """Prolazak kroz sve stranice pomoću nextPageToken (jedna stranica u memoriji)."""
+    token = None
     while True:
         p = dict(params)
-        if page_token:
-            p["pageToken"] = page_token
-        r = http.get(BASE, params=p)
-        data = r.json()
+        if token:
+            p["pageToken"] = token
+        data = http.get(BASE, params=p).json()
         yield data
-        page_token = data.get("nextPageToken")
-        if not page_token:
+        token = data.get("nextPageToken")
+        if not token:
             return
         time.sleep(PAGE_SLEEP)
 
 
-def _parse_full(study: dict) -> dict:
-    """Izvlači polja iz pune strukture protocolSection."""
-    ps = study.get("protocolSection", {}) or {}
-    ident = ps.get("identificationModule", {}) or {}
-    status = ps.get("statusModule", {}) or {}
-    design = ps.get("designModule", {}) or {}
-    desc = ps.get("descriptionModule", {}) or {}
-    elig = ps.get("eligibilityModule", {}) or {}
-    sponsor = (ps.get("sponsorCollaboratorsModule", {}) or {}).get("leadSponsor", {}) or {}
-    locs = (ps.get("contactsLocationsModule", {}) or {}).get("locations", []) or []
+def _facility(loc: dict) -> str:
+    f = loc.get("facility")
+    return f if isinstance(f, str) else (f or {}).get("name", "") or ""
 
-    start_date = (status.get("startDateStruct") or {}).get("date", "")
+
+def parse_study(study: dict) -> dict:
+    """Izvlači polja iz protocolSection; sva polja su opciona (mnoge studije nemaju fazu, lokacije, starost)."""
+    ps = study.get("protocolSection") or {}
+    ident = ps.get("identificationModule") or {}
+    status = ps.get("statusModule") or {}
+    design = ps.get("designModule") or {}
+    elig = ps.get("eligibilityModule") or {}
     nct_id = ident.get("nctId", "")
+    study_type = design.get("studyType") or "INTERVENTIONAL"
+    start = (status.get("startDateStruct") or {}).get("date", "")
+
+    interventions = []
+    for i in (ps.get("armsInterventionsModule") or {}).get("interventions") or []:
+        name, typ = i.get("name", "") or "", i.get("type", "") or ""
+        cats = categorize(name, i.get("description", "") or "", typ)
+        interventions.append({"name": name[:500], "type": typ, "category": cats[0] if cats else ""})
+        for extra in cats[1:]:  # više kategorija = više redova
+            interventions.append({"name": name[:500], "type": typ, "category": extra})
 
     return {
         "nct_id": nct_id,
         "title": ident.get("briefTitle", "") or "",
-        "summary": desc.get("briefSummary", "") or "",
+        "summary": (ps.get("descriptionModule") or {}).get("briefSummary", "") or "",
         "status": status.get("overallStatus", "") or "",
         "phases": design.get("phases") or [],
-        "start_date": start_date or "",
-        "start_year": _extract_year(start_date),
-        "sponsor": sponsor.get("name", "") or "",
+        "study_type": study_type,
+        "expanded_access_status": status.get("overallStatus", "") if study_type == "EXPANDED_ACCESS" else "",
+        "start_date": normalize_date(start),
+        "start_year": year_of(start),
+        "first_posted": normalize_date((status.get("studyFirstPostDateStruct") or {}).get("date", "")),
+        "sponsor": ((ps.get("sponsorCollaboratorsModule") or {}).get("leadSponsor") or {}).get("name", "") or "",
         "min_age": elig.get("minimumAge", "") or "",
         "max_age": elig.get("maximumAge", "") or "",
+        "min_age_years": parse_age_years(elig.get("minimumAge")),
+        "max_age_years": parse_age_years(elig.get("maximumAge")),
         "sex": elig.get("sex", "") or "",
+        "healthy_volunteers": bool(elig.get("healthyVolunteers")),
         "eligibility": elig.get("eligibilityCriteria", "") or "",
         "url": f"https://clinicaltrials.gov/study/{nct_id}" if nct_id else "",
         "locations": [
-            {
-                "facility": (l.get("facility") or "") if isinstance(l.get("facility"), str) else (l.get("facility", {}) or {}).get("name", ""),
-                "city": l.get("city", "") or "",
-                "country": l.get("country", "") or "",
-                "lat": (l.get("geoPoint") or {}).get("lat"),
-                "lon": (l.get("geoPoint") or {}).get("lon"),
-            }
-            for l in locs
+            {"facility": _facility(l), "city": l.get("city", "") or "", "country": l.get("country", "") or "",
+             "lat": (l.get("geoPoint") or {}).get("lat"), "lon": (l.get("geoPoint") or {}).get("lon")}
+            for l in (ps.get("contactsLocationsModule") or {}).get("locations") or []
         ],
+        "interventions": interventions,
     }
 
 
-def collect_active(db: Session, disease: Disease) -> int:
-    """Puni zapisi za RECRUITING / NOT_YET_RECRUITING."""
-    params = {
-        "query.cond": disease.ct_query,
-        "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING",
-        "pageSize": 100,
-        "countTotal": "true",
-        "format": "json",
-    }
-    saved = 0
-    for page in _iter_pages(params):
-        for s in page.get("studies", []):
-            data = _parse_full(s)
-            if not data["nct_id"]:
-                continue
-            _upsert_study(db, disease, data)
-            saved += 1
-        db.commit()
-    return saved
-
-
-def _upsert_study(db: Session, disease: Disease, data: dict) -> None:
+def upsert_study(db: Session, disease: Disease, data: dict) -> None:
+    data = dict(data)
     locs = data.pop("locations", [])
+    ints = data.pop("interventions", [])
     study = db.get(Study, data["nct_id"])
     if study is None:
         study = Study(**data)
@@ -109,49 +97,80 @@ def _upsert_study(db: Session, disease: Disease, data: dict) -> None:
         for k, v in data.items():
             setattr(study, k, v)
         study.locations.clear()
+        db.query(StudyIntervention).filter_by(nct_id=study.nct_id).delete()
     db.flush()
-
     for l in locs:
         study.locations.append(StudyLocation(**l))
-
-    link = db.query(StudyDisease).filter_by(
-        nct_id=study.nct_id, disease_id=disease.id
-    ).one_or_none()
-    if link is None:
+    for i in ints:
+        db.add(StudyIntervention(nct_id=study.nct_id, **i))
+    if db.get(StudyDisease, (study.nct_id, disease.id)) is None:
         db.add(StudyDisease(nct_id=study.nct_id, disease_id=disease.id))
 
 
-def collect_stats(db: Session, disease: Disease) -> int:
-    """Lagani zapisi iz svih studija (ne samo aktivnih) za dashboard."""
-    params = {
-        "query.cond": disease.ct_query,
-        "pageSize": 1000,
-        "countTotal": "true",
-        "format": "json",
-        "fields": "NCTId,OverallStatus,Phase,StartDate,LocationCountry",
-    }
-    db.query(StudyStat).filter_by(disease_id=disease.id).delete()
+def collect_active(db: Session, disease: Disease) -> int:
+    """Prolaz 1: studije koje primaju ili uskoro počinju da primaju učesnike."""
+    params = {"query.cond": disease.ct_query, "filter.overallStatus": ACTIVE,
+              "pageSize": 100, "countTotal": "true", "format": "json"}
     saved = 0
     for page in _iter_pages(params):
         for s in page.get("studies", []):
-            ps = s.get("protocolSection", {}) or {}
-            ident = ps.get("identificationModule", {}) or {}
-            status_m = ps.get("statusModule", {}) or {}
-            design = ps.get("designModule", {}) or {}
-            locs = (ps.get("contactsLocationsModule", {}) or {}).get("locations", []) or []
+            data = parse_study(s)
+            if data["nct_id"]:
+                upsert_study(db, disease, data)
+                saved += 1
+        db.commit()
+    return saved
 
-            nct_id = ident.get("nctId", "")
+
+def collect_expanded_access(db: Session, disease: Disease) -> int:
+    """Prolaz 3: zapisi tipa EXPANDED_ACCESS. Čuvaju se svi, a prikazuju samo AVAILABLE (pravilo E1)."""
+    params = {"query.cond": disease.ct_query, "filter.advanced": EXPANDED_ACCESS_FILTER,
+              "pageSize": 100, "format": "json"}
+    saved = 0
+    for page in _iter_pages(params):
+        for s in page.get("studies", []):
+            data = parse_study(s)
+            if data["nct_id"]:
+                upsert_study(db, disease, data)
+                saved += 1
+        db.commit()
+    return saved
+
+
+def collect_stats(db: Session, disease: Disease, since: str | None = None) -> int:
+    """Prolaz 2: laka polja svih studija za grafike. Sa `since` (YYYY-MM-DD) uzima samo izmijenjene
+    (filter LastUpdatePostDate je potvrđen probnim pozivom). Studija koja više nije aktivna
+    dobija novi status i u tabeli studies."""
+    params = {"query.cond": disease.ct_query, "pageSize": 1000, "format": "json",
+              "fields": "NCTId,OverallStatus,Phase,StartDate,LocationCountry"}
+    if since:
+        params["filter.advanced"] = f"AREA[LastUpdatePostDate]RANGE[{since},MAX]"
+    known = {r[0]: r[1] for r in db.query(StudyStat.nct_id, StudyStat.id).filter_by(disease_id=disease.id)}
+    saved = 0
+    for page in _iter_pages(params):
+        for s in page.get("studies", []):
+            ps = s.get("protocolSection") or {}
+            nct_id = (ps.get("identificationModule") or {}).get("nctId", "")
             if not nct_id:
                 continue
-            start_date = (status_m.get("startDateStruct") or {}).get("date", "")
-            db.add(StudyStat(
-                nct_id=nct_id,
-                disease_id=disease.id,
-                status=status_m.get("overallStatus", "") or "",
-                phases=design.get("phases") or [],
-                start_year=_extract_year(start_date),
-                countries=sorted({(l.get("country") or "") for l in locs if l.get("country")}),
-            ))
+            status = (ps.get("statusModule") or {}).get("overallStatus", "") or ""
+            fields = dict(
+                status=status,
+                phases=(ps.get("designModule") or {}).get("phases") or [],
+                start_year=year_of(((ps.get("statusModule") or {}).get("startDateStruct") or {}).get("date")),
+                countries=sorted({l.get("country") for l in
+                                  (ps.get("contactsLocationsModule") or {}).get("locations") or []
+                                  if l.get("country")}),
+            )
+            if nct_id in known:
+                row = db.get(StudyStat, known[nct_id])
+                for k, v in fields.items():
+                    setattr(row, k, v)
+            else:
+                db.add(StudyStat(nct_id=nct_id, disease_id=disease.id, **fields))
+            study = db.get(Study, nct_id)
+            if study is not None and study.study_type != "EXPANDED_ACCESS":
+                study.status = status
             saved += 1
         db.commit()
     return saved
