@@ -64,3 +64,9 @@ Slijedi: faza 3 (sakupljač).
 
 ## Faza 4 – prevod (GOTOVA)
 `translation/translator.py`: provajder `google | deepl | none`, keš po SHA-256 u `translations`, mjesečni limit (`translation_usage`), prioriteti 1–5, bosanski → crnogorski ispravke, radi i sa `none` (tada se prikazuje original). Uključeno u `collector/run.py` kao korak `translate`. Rječnik za strukturirana polja je u `knowledge/glossary.py`. 4 testa. DeepL za bosanski nije probno provjeren (nema ključa); trenutno `TRANSLATION_PROVIDER=none`, pa je prikaz na engleskom dok se ne doda `GOOGLE_TRANSLATE_API_KEY`.
+
+## Faza 5 – ekspertni sistem (GOTOVA)
+Četiri odvojena dijela: baza znanja `knowledge/rules.py` (+ `diseases.py`, `treatment_categories.py`), baza činjenica `expert/facts.py`, mehanizam zaključivanja `expert/engine.py` (ulančavanje unaprijed, svako pravilo najviše jednom po stavci), objašnjenje `expert/recommend.py` („Zašto vidim ovo?").
+Pravila: K1–K4, P1–P8, T1–T5, T7–T9, E1–E2, I1–I5, U1–U2, S1 (T6 zamijenjeno sa T8). Pomoćna pravila (ne prikazuju se korisniku): P1x, P2x, P8b, T5n, T9m. 31 test, za svako pravilo slučaj kad se aktivira i kad ne.
+Odluke tamo gdje CLAUDE.md nije precizan: (1) P7: „samo zdravi" se prepoznaje heuristikom (healthyVolunteers=true i uslovi ne pominju „patient" ni „diagnos"); (2) zapisi o ranom pristupu nemaju lokacije, pa za njih P3 ne isključuje; (3) filteri iz „Više opcija" (faza, kada počinje, koliko je novo, vrsta izvora) su filteri u `recommend.py`, a ne pravila; (4) kad su izabrane sve kategorije liječenja, T8 se ne primjenjuje; (5) preprinti (I5) imaju pravilo, ali podataka nema jer Europe PMC nije urađen.
+Slijedi: faza 6 (REST API).

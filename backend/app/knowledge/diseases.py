@@ -110,3 +110,12 @@ REGION_COUNTRIES = [
     "Montenegro", "Serbia", "Croatia", "Bosnia and Herzegovina",
     "Slovenia", "North Macedonia", "Albania", "Kosovo",
 ]
+
+# Evropske države (nazivi kako ih daje ClinicalTrials.gov) za područje „Evropa".
+EUROPE_COUNTRIES = REGION_COUNTRIES + [
+    "Austria", "Belarus", "Belgium", "Bulgaria", "Cyprus", "Czechia", "Denmark", "Estonia", "Finland",
+    "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Lithuania",
+    "Luxembourg", "Malta", "Moldova, Republic of", "Netherlands", "Norway", "Poland", "Portugal",
+    "Romania", "Slovakia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom", "Turkey",
+]
+AREAS = {"me": "Crna Gora", "region": "Region", "europe": "Evropa", "world": "Cijeli svijet"}
