@@ -94,3 +94,16 @@ button, input, select { font: inherit; color: inherit; }
 @keyframes pulse { 0%, 100% { transform: scale(0.8); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } * { scroll-behavior: auto !important; } }
 @media (max-width: 640px) { .container { padding: var(--s4) var(--s3); } .hero { min-height: 70vh; } }
+
+/* skrol priča: neuron sa strane (desktop) ili na vrhu (telefon) */
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: start; }
+.story-3d { position: sticky; top: 80px; height: 70vh; border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+@media (max-width: 800px) {
+  .story { grid-template-columns: 1fr; }
+  .story-3d { top: 56px; height: 240px; z-index: 2; background: var(--bg); }
+}
+
+/* mreža neurona sa desne strane da ne smeta naslovu; na telefonu je cijela pozadina, prigušena */
+.neural-wrap { position: absolute; top: 0; bottom: 0; right: 0; left: 45%; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); mask-image: linear-gradient(to right, transparent, #000 30%); }
+@media (max-width: 800px) { .neural-wrap { left: 0; opacity: 0.45; } }

@@ -1,6 +1,17 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
 import { api } from "../api.js";
 import Reveal from "../components/anim/Reveal.jsx";
+
+const Neuron3D = lazy(() => import("../three/Neuron3D.jsx"));
+const FOCUS = ["dendrites", "soma", "axon", "synapse"];   // činjenice -> dendriti, pravila -> soma, zaključivanje -> akson, objašnjenje -> sinapsa
+
+function Step({ index, title, text, onActive }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => { if (inView) onActive(index); }, [inView, index, onActive]);
+  return <div ref={ref} className="card" style={{ minHeight: "42vh", display: "flex", flexDirection: "column", justifyContent: "center", marginBottom: 24 }}><h2>{title}</h2><p>{text}</p></div>;
+}
 
 const STEPS = [
   ["1. Činjenice", "Iz vaših filtera i iz podataka o studiji, lijeku ili radu pravimo činjenice: starost, pol, područje, faza, vrsta liječenja."],
@@ -11,11 +22,20 @@ const STEPS = [
 
 export default function HowItWorks() {
   const [rules, setRules] = useState(null);
+  const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
   useEffect(() => { api("/api/rules").then(setRules).catch(() => setRules([])); }, []);
   return (
     <div className="container">
       <h1 style={{ fontSize: "2.2rem" }}>Kako radi</h1>
-      {STEPS.map(([t, d]) => <Reveal key={t} className="card section"><h2>{t}</h2><p>{d}</p></Reveal>)}
+      <div className="story">
+        {!reduce && (
+          <div className="story-3d" aria-hidden="true">
+            <Suspense fallback={<div className="pulse" />}><Neuron3D focus={FOCUS[active]} /></Suspense>
+          </div>
+        )}
+        <div>{STEPS.map(([t, d], i) => <Step key={t} index={i} title={t} text={d} onActive={setActive} />)}</div>
+      </div>
       <Reveal className="section"><h2>Klasifikacija bolesti</h2>
         <p>Bolest se u bazi znanja vodi kao rijetka ako pogađa manje od 1 na 2.000 osoba (definicija Evropske unije). To koristimo samo interno: za malobrojne bolesti tražimo studije u cijelom svijetu i uključujemo lijekove u razvoju. Korisniku se ta oznaka ne prikazuje.</p></Reveal>
       <Reveal className="section"><h2>Kategorije liječenja</h2>
