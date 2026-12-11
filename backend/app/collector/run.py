@@ -13,6 +13,7 @@ from sqlalchemy import text
 from ..db import SessionLocal, init_db, engine
 from ..models import Disease, CollectionRun, Article
 from . import clinicaltrials, pubmed, ema, wikipedia, text_analysis
+from ..translation import translator
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("neuresearch.collect")
@@ -124,6 +125,7 @@ def collect_disease(slug: str | None = None) -> None:
                 _run_one("terms", d, lambda db, d=d: text_analysis.compute_top_terms(db, d)),
                 _run_one("wikipedia", d, lambda db, d=d: wikipedia.collect(db, d)),
             ]
+        statuses.append(_run_one("translate", None, translator.translate_pending))
         _cleanup()
     finally:
         with SessionLocal() as db:

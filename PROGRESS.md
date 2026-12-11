@@ -61,3 +61,6 @@ EMA (provjereno): JSON fajlovi (UTC, ažuriraju se 2x dnevno):
 
 Urađeno: `knowledge/diseases.py`, `treatment_categories.py`, `glossary.py`, svi modeli i tabele iz specifikacije, automatsko dodavanje kolona (`db._add_missing_columns`, radi i na Neon-u), 23 testa.
 Slijedi: faza 3 (sakupljač).
+
+## Faza 4 – prevod (GOTOVA)
+`translation/translator.py`: provajder `google | deepl | none`, keš po SHA-256 u `translations`, mjesečni limit (`translation_usage`), prioriteti 1–5, bosanski → crnogorski ispravke, radi i sa `none` (tada se prikazuje original). Uključeno u `collector/run.py` kao korak `translate`. Rječnik za strukturirana polja je u `knowledge/glossary.py`. 4 testa. DeepL za bosanski nije probno provjeren (nema ključa); trenutno `TRANSLATION_PROVIDER=none`, pa je prikaz na engleskom dok se ne doda `GOOGLE_TRANSLATE_API_KEY`.
