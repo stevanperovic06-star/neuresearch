@@ -5,3 +5,5 @@ C:\Users\Stevan\neuresearch\backend\app\collector\run.py:30: DeprecationWarning:
 2026-12-11 23:01:53,606 INFO neuresearch.collect == multiple-sclerosis ==
 2026-12-11 23:04:20,196 INFO neuresearch.collect == epilepsy ==
 2026-12-11 23:06:15,344 INFO neuresearch.collect == stroke ==
+2026-12-11 23:15:38,554 INFO neuresearch.collect == migraine ==
+2026-12-11 23:16:48,280 INFO neuresearch.collect Gotovo.

@@ -1,15 +1,63 @@
 # PROGRESS
 
-## Faza 1 – kostur i objava (u toku)
+## Faza 1 – kostur i objava (GOTOVA)
 Urađeno:
 - Backend: `psycopg`, pretvaranje `postgres://` prefiksa, `pool_pre_ping`, CORS regex za Vercel, `GET /`, `GET /api/health` (bez baze), scheduler samo uz `ENABLE_SCHEDULER=true`, `/api/admin/collect` vraća 202, `seed_demo.py`, testovi (3).
 - Backend ide na Vercel (projekat `neuresearch-api`, Root Directory `backend`, `backend/index.py`) umjesto Rendera, po odluci korisnika; `render.yaml` obrisan. Workflow: `.github/workflows/collect.yml`.
 - Frontend prebačen na React + Vite (stari HTML obrisan): `vercel.json`, `api.js` (VITE_API_URL, 3 pokušaja, timeout 70 s), `ServerWaking`, tokeni.
 - Obrisan ARHITEKTURA.md i stari HTML frontend.
 
-Slijedi: koraci koje radi čovjek (Neon, Render, Vercel, UptimeRobot, GitHub Secrets), prvo punjenje baze, pa faza 2.
+Objava: frontend https://neuresearch-lgps.vercel.app, API https://neuresearch-api.vercel.app (Vercel), baza Neon, GitHub Secrets postavljeni (DATABASE_URL, NCBI_EMAIL, TRANSLATION_PROVIDER; NCBI_API_KEY prazan). Prvo punjenje (stari sakupljač, 6 bolesti) uspjelo. Workflow `Prikupljanje podataka` pokrenut ručno.
 
 Otvorena pitanja:
-- `DATABASE_URL` u `backend/.env` je još SQLite (nije Neon).
-- `gh` nije instaliran, GitHub Secrets se dodaju ručno.
+- Lozinka Neon baze je bila u chatu; preporuka: Reset password u Neon-u pa ažurirati `.env`, Vercel i GitHub Secret.
 - Stari sakupljač (`collector/run.py`) se prepisuje u fazi 3.
+
+## Faza 2 – probni pozivi i baza znanja (GOTOVA)
+Provjera (ClinicalTrials `countTotal`, statusi RECRUITING+NOT_YET_RECRUITING; PubMed broj rezultata), skripta `python -m app.collector.probe_diseases`:
+
+| slug | aktivne studije | PubMed | odluka |
+|---|---|---|---|
+| alzheimer | 849 | 147168 | ostaje |
+| parkinson | 891 | 97689 | ostaje |
+| als | 230 | 27466 | ostaje |
+| huntington | 48 | 15085 | ostaje |
+| multiple-sclerosis | 593 | 79654 | ostaje |
+| nmosd | 71 | 5473 | ostaje |
+| myasthenia-gravis | 127 | 18603 | ostaje |
+| sma | 94 | 7668 | ostaje |
+| duchenne | 79 | 8673 | ostaje |
+| epilepsy | 464 | 139796 | ostaje |
+| dravet | 23 | 2098 | ostaje |
+| stroke | 2402 | 207466 | ostaje |
+| migraine | 270 | 36150 | ostaje |
+| friedreich | 25 | 3020 | ostaje |
+| lennox-gastaut | 8 | 666 | IZBAČENA (<10) |
+| tuberous-sclerosis | 27 | 7269 | ostaje |
+| nf1 | 62 | 11608 | ostaje |
+| hattr | 92 | 3458 | ostaje |
+| cidp | 45 | 2394 | ostaje |
+| msa | 119 | 4891 | ostaje |
+| psp | 41 | 3601 | ostaje |
+| ftd | 112 | 6276 | ostaje |
+| narcolepsy | 38 | 4823 | ostaje |
+| dm1 | 42 | 6050 | ostaje |
+| fshd | 22 | 1296 | ostaje |
+| sca | 58 | 8358 | ostaje |
+| cmt | 77 | 4968 | ostaje |
+| mogad | 23 | 2099 | ostaje |
+| angelman | 9 | 1568 | IZBAČENA (<10) |
+| rett | 16 | 3308 | ostaje |
+| mld | 9 | 1399 | IZBAČENA (<10) |
+| cln2 | 4 | 330 | IZBAČENA (<10) |
+
+Konačna lista: 28 bolesti. Svi PubMed upiti (uključujući `[tiab]`) vraćaju rezultate.
+
+EMA (provjereno): JSON fajlovi (UTC, ažuriraju se 2x dnevno):
+- Lijekovi: https://www.ema.europa.eu/en/documents/report/medicines-output-medicines_json-report_en.json (rječnik `{meta, data[]}`, 2778 zapisa, datumi u obliku `dd/mm/yyyy`, polja npr. `ema_product_number`, `medicine_status`, `opinion_status`, `therapeutic_area_mesh`, `therapeutic_indication` (sa `&nbsp;`), `orphan_medicine`, `prime_priority_medicine`, `european_commission_decision_date`, `medicine_url`).
+- Lijekovi siročad: https://www.ema.europa.eu/en/documents/report/medicines-output-orphan_designations-json-report_en.json (`medicine_name`, `active_substance`, `intended_use`, `status`, `date_of_designation_or_refusal`, `orphan_designation_url`).
+- Zaključak za opcione izvore: CHMP pozitivna mišljenja SU u istom fajlu (`medicine_status = "Opinion"`, `opinion_status = "Positive"`, 31 zapis), a PRIME je polje `prime_priority_medicine`. Pravilo T7 je dakle izvodljivo bez dodatnog izvora.
+- Uzorci: `backend/samples/ema_medicines.json`, `ema_orphans.json`.
+
+Urađeno: `knowledge/diseases.py`, `treatment_categories.py`, `glossary.py`, svi modeli i tabele iz specifikacije, automatsko dodavanje kolona (`db._add_missing_columns`, radi i na Neon-u), 23 testa.
+Slijedi: faza 3 (sakupljač).

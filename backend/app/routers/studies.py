@@ -5,7 +5,7 @@ from sqlalchemy import func
 from ..db import get_db
 from ..models import Study, StudyDisease, Disease, StudyLocation
 from ..schemas import StudyOut, StudyDetailOut, StudiesPage, StudyLocationOut
-from ..diseases import REGION_COUNTRIES
+from ..knowledge.diseases import REGION_COUNTRIES
 
 router = APIRouter(prefix="/api/studies", tags=["studies"])
 
