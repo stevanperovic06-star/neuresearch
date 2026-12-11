@@ -12,3 +12,5 @@ dist/
 .idea/
 .vscode/
 !backend/samples/.gitkeep
+*.log
+*.err
