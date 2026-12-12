@@ -84,3 +84,11 @@ Slijedi: faza 9 (3D: NeuralHero, Neuron3D, skrol priča).
 
 ## Faza 9 – 3D (GOTOVA)
 `three/NeuralHero.jsx` (180/80 neurona, dvije hemisfere, veze 2–3 najbliža, ~40 impulsa, talas na klik/dodir, Bloom, `PerformanceMonitor`: prvo bez bloom-a pa manje neurona, pauza kad hero nije vidljiv ili je tab skriven, `aria-hidden`, bez WebGL-a ili uz „smanjeno kretanje“ ostaje CSS gradijent), `three/Neuron3D.jsx` (soma sa šumom, dendriti sa grananjem, akson sa mijelinom i Ranvijeovim čvorovima, akcioni potencijal svakih 2.5 s koji skače sa čvora na čvor, sinapsa sa česticama, oznake na crnogorskom, `OrbitControls` autoRotate, na telefonu bez zuma) i skrol priča na „Kako radi“ (činjenice → dendriti, pravila → soma, zaključivanje → akson, objašnjenje → sinapsa). Provjereno u Chromium-u (Playwright, softverski WebGL): stranice se učitavaju bez grešaka u konzoli, osim upozorenja drajvera za WebGL.
+
+## Faza 10 – završnica (U TOKU)
+Stanje 12.12.2026.: aplikacija je objavljena (frontend `https://neuresearch-lgps.vercel.app`, API `https://neuresearch-api.vercel.app/docs`). Dodato poslije faze 9: sažetak rada u aplikaciji, polje „Ključne riječi“ (post-filter, ne čuva se), tamne padajuće liste, ispravka preklapanja u listi bolesti, ubrzanje preporuka (jedan upit umjesto po stavci; Parkinson sa >100 s na ~3 s).
+Otvoreno:
+- Prvo puno prikupljanje (workflow „Prikupljanje podataka“, ograničenje 330 min) je presporo: najsporiji je prolaz „ct_stats“ (statistika za grafikone). Baza za sada ima podatke samo za 6 starih bolesti; 22 nove su prazne dok run ne prođe. Plan: prvo aktivne studije i radovi za sve bolesti, statistika zadnja.
+- Završna lista iz CLAUDE.md („Provjera prije slanja“) još nije prođena do kraja.
+- Preporuka: promijeniti Neon lozinku (bila u čatu) i ažurirati `backend/.env`, Vercel env var i GitHub Secret `DATABASE_URL`.
+- Opciono: `GOOGLE_TRANSLATE_API_KEY` + `TRANSLATION_PROVIDER=google` za prevod; imena članova tima u README i „O projektu“.
