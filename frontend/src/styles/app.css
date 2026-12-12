@@ -8,6 +8,8 @@ p { margin: 0 0 var(--s3); }
 a { color: var(--cyan); }
 em, i, address { font-style: normal; }
 button, input, select { font: inherit; color: inherit; }
+select, input, textarea { color-scheme: dark; }
+select option, select optgroup { background: #121a2e; color: #EAF0FA; }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .muted { color: var(--text-muted); }
 .small { font-size: 0.85rem; }
