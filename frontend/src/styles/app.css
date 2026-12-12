@@ -68,9 +68,9 @@ select option, select optgroup { background: #121a2e; color: #EAF0FA; }
 .choice svg { flex: none; color: var(--cyan); }
 .progress { height: 6px; background: rgba(255,255,255,0.08); border-radius: 999px; margin: var(--s3) 0 var(--s5); overflow: hidden; }
 .progress > div { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--violet)); transition: width 0.3s; }
-.list-box { max-height: 340px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-btn); margin-top: var(--s2); }
-.list-box h4 { margin: 0; padding: var(--s2) var(--s4); font-size: 0.8rem; color: var(--text-muted); background: rgba(255,255,255,0.04);
-  position: sticky; top: 0; font-weight: 500; }
+.list-box { max-height: 340px; overflow: auto; background: #0e1424; border: 1px solid var(--border); border-radius: var(--radius-btn); margin-top: var(--s2); }
+.list-box h4 { margin: 0; padding: var(--s2) var(--s4); font-size: 0.8rem; color: var(--text-muted); background: #151d31;
+  position: sticky; top: 0; z-index: 1; font-weight: 500; }
 .list-box button { display: block; width: 100%; text-align: left; padding: var(--s3) var(--s4); background: none; border: 0; cursor: pointer; }
 .list-box button:hover, .list-box button[aria-selected="true"] { background: rgba(79,209,255,0.1); }
 
