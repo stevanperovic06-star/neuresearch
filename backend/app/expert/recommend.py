@@ -175,7 +175,7 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
                 continue
             f = _item_facts(user, "orphan", {"categories": []})
             fired = forward_chain(rules_for("orphan"), f)
-            place(f, fired, {"kind": "orphan", "id": f"orphan-{o.id}", "title": {"text": o.name, "original": o.name,
+            place(f, fired, {"kind": "orphan", "id": f"orphan-{o.id}", "title": {"text": o.name or o.active_substance, "original": o.name or o.active_substance,
                   "machine_translated": False, "translation_available": True}, "url": o.url, "date": o.decision_date})
 
     # radovi
