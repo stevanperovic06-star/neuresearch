@@ -11,7 +11,7 @@ from ..knowledge.rules import (rules_for, area_countries, DISCLAIMER, SECTION_NE
                                SECTION_PARTICIPATION, SECTION_KNOWLEDGE, SECTION_PRACTICE)
 from ..knowledge.treatment_categories import CATEGORIES
 from ..models import (Disease, Study, StudyDisease, MedicineDisease, Medicine, OrphanDesignation, Article)
-from ..translation.translator import get_translation
+from ..translation.translator import source_hash
 from ..collector.ema import matches
 from .engine import forward_chain
 from .facts import Facts, LEVEL_NAMES
@@ -54,7 +54,13 @@ def _item_facts(user: Facts, kind: str, values: dict) -> Facts:
 
 def _tr(db: Session, text: str) -> dict:
     """Prevedeni tekst ili original uz oznaku (prevod se čita iz keša, nikad se ne poziva servis)."""
-    t = get_translation(db, text) if text else None
+    if "tr_map" not in db.info:       # svi keširani prevodi jednim upitom (ne po jedan upit po stavci)
+        from ..models import Translation
+        from ..config import settings
+        rows = db.query(Translation.source_hash, Translation.translated_text).filter_by(
+            target_lang=settings.TRANSLATION_TARGET_LANG)
+        db.info["tr_map"] = {h: t for h, t in rows}
+    t = db.info["tr_map"].get(source_hash(text)) if text else None
     return {"text": t or text or "", "original": text or "", "machine_translated": t is not None,
             "translation_available": t is not None or not text}
 
@@ -131,8 +137,14 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
          .filter(StudyDisease.disease_id == disease.id,
                  Study.status.in_(("RECRUITING", "NOT_YET_RECRUITING", "AVAILABLE"))))
     from ..models import StudyIntervention
+    from sqlalchemy.orm import selectinload
+    q = q.options(selectinload(Study.locations))          # lokacije odjednom, ne po jedan upit
+    ints_by_study: dict[str, list] = {}
+    for i in (db.query(StudyIntervention).join(StudyDisease, StudyDisease.nct_id == StudyIntervention.nct_id)
+              .filter(StudyDisease.disease_id == disease.id)):
+        ints_by_study.setdefault(i.nct_id, []).append(i)   # intervencije odjednom
     for s in q:
-        ints = db.query(StudyIntervention).filter_by(nct_id=s.nct_id).all()
+        ints = ints_by_study.get(s.nct_id, [])
         f = _study_item(db, s, ints, user)
         fired = forward_chain(rules_for("study"), f)
         place(f, fired, {
