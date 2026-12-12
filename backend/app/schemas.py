@@ -20,6 +20,7 @@ class RecommendationIn(BaseModel):
     phases: list[Literal["PHASE1", "PHASE2", "PHASE3", "PHASE4"]] | None = None
     start: Literal["now", "soon"] | None = None
     novelty: Literal["30d", "3m", "1y"] | None = None
+    keywords: str | None = Field(default=None, max_length=100)
     source_types: list[Literal["guideline", "meta-analysis", "rct", "case-report", "preprint"]] | None = None
 
 

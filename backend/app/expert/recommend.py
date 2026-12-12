@@ -71,6 +71,16 @@ def _study_item(db: Session, s: Study, ints: list, user: Facts) -> Facts:
     return f
 
 
+def _haystack(item: dict) -> str:
+    """Tekst stavke (original i prevod) u kome se traže ključne riječi; samo u memoriji."""
+    parts = [item.get("extra") or ""]
+    for key in ("title", "indication", "abstract"):
+        t = item.get(key)
+        if t:
+            parts += [t.get("text", ""), t.get("original", "")]
+    return " ".join(parts).lower()
+
+
 def _passes_filters(item: dict, profile: dict, today: date) -> bool:
     """„Više opcija": faza, kada počinje, koliko je novo, vrsta izvora."""
     phases = profile.get("phases")
@@ -85,6 +95,9 @@ def _passes_filters(item: dict, profile: dict, today: date) -> bool:
     if novelty and item.get("date"):
         if item["date"] < (today - timedelta(days=NOVELTY_DAYS[novelty])).isoformat():
             return False
+    words = [w for w in (profile.get("keywords") or "").lower().split() if len(w) >= 2]
+    if words and not all(w in _haystack(item) for w in words):   # sve unesene riječi moraju postojati
+        return False
     types = profile.get("source_types")
     if types and item["kind"] == "article":
         wanted = set().union(*(SOURCE_TYPE_MAP.get(t, set()) for t in types))
@@ -110,6 +123,7 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
                   "relevance_me": glossary.RELEVANCE[LEVEL_NAMES[lvl]], "labels": f.labels, "notes": f.notes,
                   "why": explain, "bonus": f.bonus, "simple_view": f.has("prikaz_jednostavan")}
             if _passes_filters(item, profile, today):
+                it.pop("extra", None)
                 sections[sec].append(it)
 
     # studije (aktivne i dostupne prije odobrenja)
@@ -122,6 +136,7 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
         f = _study_item(db, s, ints, user)
         fired = forward_chain(rules_for("study"), f)
         place(f, fired, {
+            "extra": (s.summary or "") + " " + " ".join(i.name for i in ints),
             "kind": "study", "id": s.nct_id, "title": _tr(db, s.title), "url": s.url, "date": s.first_posted,
             "status": glossary.tr(glossary.STATUS, s.status), "status_raw": s.status, "phases_raw": s.phases or [],
             "phases": [glossary.tr(glossary.PHASE, p) for p in (s.phases or [])], "sponsor": s.sponsor,
@@ -138,7 +153,7 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
         fired = forward_chain(rules_for("medicine"), f)
         place(f, fired, {"kind": "medicine", "id": m.ema_id, "title": {"text": m.name, "original": m.name,
               "machine_translated": False, "translation_available": True},
-              "indication": _tr(db, m.indication), "url": m.url, "date": m.decision_date,
+              "indication": _tr(db, m.indication), "extra": m.active_substance or "", "url": m.url, "date": m.decision_date,
               "categories": [CATEGORIES[m.category]["name_me"]] if m.category in CATEGORIES else []})
 
     # lijekovi siročad u razvoju (samo ako K3)

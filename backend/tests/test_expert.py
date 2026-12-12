@@ -228,3 +228,13 @@ def test_area_countries():
     assert area_countries("me", None) == ["Montenegro"]
     assert area_countries("world", None) is None
     assert area_countries("europe", "France") == ["France"]
+
+
+def test_keywords_filter_matches_all_words_in_original_or_translation():
+    from app.expert.recommend import _passes_filters
+    item = {"kind": "study", "title": {"text": "Genska terapija", "original": "Gene therapy for SMA"}, "extra": "AAV9 vector"}
+    today = date(2026, 12, 11)
+    assert _passes_filters(item, {"keywords": "gene aav9"}, today)
+    assert _passes_filters(item, {"keywords": "GENSKA"}, today)
+    assert not _passes_filters(item, {"keywords": "gene ketogenic"}, today)
+    assert _passes_filters(item, {}, today)

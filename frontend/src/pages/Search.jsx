@@ -16,7 +16,7 @@ export default function Search() {
   const [groups, setGroups] = useState(null);
   const [err, setErr] = useState(false);
   const [f, setF] = useState({ role: "", disease: "", diseaseName: "", subtype: "", sex: "", age: "", area: "", country: "",
-    interests: INTERESTS.map((i) => i.id), categories: ALL_CATS, phases: [], start: "", novelty: "", sourceTypes: [] });
+    interests: INTERESTS.map((i) => i.id), categories: ALL_CATS, phases: [], start: "", novelty: "", sourceTypes: [], keywords: "" });
   const [subtypes, setSubtypes] = useState([]);
   const [q, setQ] = useState("");
   const set = (patch) => setF((p) => ({ ...p, ...patch }));
@@ -54,6 +54,7 @@ export default function Search() {
     if (f.phases.length) profile.phases = f.phases;
     if (f.start) profile.start = f.start;
     if (f.novelty) profile.novelty = f.novelty;
+    if (f.keywords.trim()) profile.keywords = f.keywords.trim();
     if (f.sourceTypes.length) profile.source_types = f.sourceTypes;
     // filteri ostaju samo u istoriji pregledača (ne šalju se nigdje osim u ovaj jedan zahtjev)
     nav("/rezultati", { state: { profile, label: f.diseaseName } });
@@ -164,6 +165,10 @@ export default function Search() {
           <details open={proStyle} className="field">
             <summary>Više opcija</summary>
             <div style={{ marginTop: 16 }}>
+              <div className="field"><label className="label" htmlFor="kw">Ključne riječi (nije obavezno)</label>
+                <input id="kw" className="input" type="text" maxLength={100} value={f.keywords} onChange={(e) => set({ keywords: e.target.value })}
+                  placeholder="npr. genska terapija, ketogena ishrana, naziv lijeka" />
+                <span className="hint">Prikazaće se samo stavke koje sadrže sve unesene riječi. Tekstovi su većinom na engleskom, pa nazivi lijekova i stručni izrazi na engleskom daju najbolje rezultate.</span></div>
               <div className="field"><span className="label">Koliko je ispitivanje odmaklo</span>
                 {PHASES.map((p) => <label key={p.id} style={{ display: "block" }}><input type="checkbox" checked={f.phases.includes(p.id)} onChange={() => set({ phases: toggle(f.phases, p.id) })} /> {p.label} <span className="muted small">({p.tech})</span></label>)}</div>
               <div className="field"><span className="label">Kada počinje</span>
