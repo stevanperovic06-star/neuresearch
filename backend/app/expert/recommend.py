@@ -157,7 +157,8 @@ def recommend(db: Session, profile: dict, today: date | None = None) -> dict:
                                           "is_preprint": a.is_preprint})
         fired = forward_chain(rules_for("article"), f)
         place(f, fired, {"kind": "article", "id": a.pmid, "title": _tr(db, a.title), "url": a.url,
-                         "date": a.pub_date, "journal": a.journal, "types_raw": a.publication_types or [],
+                         "date": a.pub_date, "journal": a.journal, "abstract": _tr(db, a.abstract) if a.abstract else None,
+                         "types_raw": a.publication_types or [],
                          "is_preprint": a.is_preprint})
 
     out = []

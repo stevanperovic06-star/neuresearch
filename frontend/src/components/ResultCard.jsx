@@ -7,6 +7,18 @@ import Feedback from "./Feedback.jsx";
 const AMBER = new Set(["Dostupno prije odobrenja", "Inovacija"]);
 const FB_TYPE = { study: "study", medicine: "medicine", article: "article" };
 
+function Abstract({ t }) {
+  const [orig, setOrig] = useState(false);
+  return (
+    <details>
+      <summary>Pročitaj sažetak ovdje</summary>
+      <p style={{ whiteSpace: "pre-wrap" }}>{orig ? t.original : t.text}</p>
+      {t.machine_translated && <p className="muted small">Mašinski prevod – moguće su manje greške. <button className="linkbtn" onClick={() => setOrig(!orig)}>{orig ? "Prikaži prevod" : "Prikaži original"}</button></p>}
+      {!t.machine_translated && <p className="muted small">Prevod trenutno nije dostupan; prikazan je engleski original.</p>}
+    </details>
+  );
+}
+
 function Title({ t }) {
   const [orig, setOrig] = useState(false);
   return (
@@ -42,6 +54,7 @@ export default function ResultCard({ item, summary }) {
       {item.indication && <p className="muted">{item.indication.text}</p>}
       {item.phases?.length > 0 && <p className="small muted">Faza: {item.phases.join(", ")}{item.sponsor ? ` · Sponzor: ${item.sponsor}` : ""}</p>}
       {item.journal && <p className="small muted">{item.journal}{item.date ? ` · ${item.date}` : ""}</p>}
+      {item.abstract && <Abstract t={item.abstract} />}
       {item.notes.map((n) => <div className="note" key={n}>{n}</div>)}
       {item.eligibility && <details><summary>Puni uslovi učešća</summary><pre style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>{item.eligibility}</pre></details>}
       <p style={{ marginBottom: 0 }}>
