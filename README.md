@@ -55,4 +55,4 @@ Frontend i API su dva Vercel projekta (Root Directory `frontend` i `backend`), b
 
 ## Tim
 
-Studenti UDG FIST (imena članova tima dodati prije predaje).
+Studenti UDG FIST 
