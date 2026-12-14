@@ -12,7 +12,7 @@ import InterestList from "../components/InterestList.jsx";
 const NeuralHero = lazy(() => import("../three/NeuralHero.jsx"));
 
 const STEPS = [
-  [Search, "Izaberite bolest", "Recite ko ste i za koju bolest tražite informacije."],
+  [Search, "Izaberite bolest", "Izaberite bolest koja vas zanima i svoju ulogu."],
   [ListChecks, "Unesite osnovne podatke", "Starost, pol i područje, da vidimo za koje studije možda ispunjavate uslove."],
   [MessageSquareText, "Pročitajte rezultate", "Uz svaki rezultat piše zašto ga prikazujemo."],
 ];

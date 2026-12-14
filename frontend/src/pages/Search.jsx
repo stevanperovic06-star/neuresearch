@@ -71,9 +71,9 @@ export default function Search() {
 
       {step === 1 && (
         <div className="card">
-          <h2>Ko ste i za koju bolest tražite informacije</h2>
+          <h2>Vaša uloga i bolest koja vas zanima</h2>
           <div className="field">
-            <span className="label">Ko ste?</span>
+            <span className="label">Informacije tražim kao</span>
             <div className="grid grid-2">
               {ROLES.map((r) => <button key={r.id} type="button" className="choice" aria-pressed={f.role === r.id} onClick={() => set({ role: r.id })}>{f.role === r.id && <Check size={20} aria-hidden="true" />}{r.label}</button>)}
             </div>
@@ -184,7 +184,7 @@ export default function Search() {
           <div className="card" style={{ background: "rgba(255,255,255,0.03)" }}>
             <h3>Sažetak izabranog</h3>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
-              <li>Ko ste: {roleLabel}</li>
+              <li>Uloga: {roleLabel}</li>
               <li>Bolest: {f.diseaseName}{f.subtype ? ` (${f.subtype})` : ""}</li>
               <li>Pol: {f.sex ? (f.sex === "male" ? "muški" : "ženski") : "nije uneseno"}; starost: {f.age !== "" ? f.age : "nije unesena"}</li>
               <li>Područje: {AREAS.find((a) => a.id === f.area)?.label || "nije izabrano"}{f.country ? `, ${countryList.find(([v]) => v === f.country)?.[1]}` : ""}</li>
