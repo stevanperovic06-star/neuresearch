@@ -108,3 +108,18 @@ select option, select optgroup { background: #121a2e; color: #EAF0FA; }
 .neural-wrap { position: absolute; top: 0; bottom: 0; right: 0; left: 45%; pointer-events: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); mask-image: linear-gradient(to right, transparent, #000 30%); }
 @media (max-width: 800px) { .neural-wrap { left: 0; opacity: 0.45; } }
+
+/* animacija učitavanja: glava, mozak i impulsi niz živac */
+.neuro-loader { display: flex; flex-direction: column; align-items: center; gap: var(--s3); padding: var(--s5) 0; }
+.neuro-loader path, .neuro-loader ellipse { fill: none; stroke: var(--cyan); stroke-linecap: round; }
+.neuro-loader .nl-head { stroke-width: 1.6; opacity: 0.55; }
+.neuro-loader .nl-brain { stroke-width: 1.8; fill: rgba(79,209,255,0.1); }
+.neuro-loader .nl-fold { stroke-width: 1.2; opacity: 0.5; }
+.neuro-loader .nl-nerve { stroke: var(--violet); stroke-width: 3; opacity: 0.6; }
+.neuro-loader .nl-node { fill: var(--amber); }
+.neuro-loader .live .nl-node { animation: nl-fire 1.2s ease-in-out infinite; }
+.neuro-loader .nl-impulse { fill: var(--amber); filter: drop-shadow(0 0 6px var(--amber)); }
+@keyframes nl-fire { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; filter: drop-shadow(0 0 5px var(--amber)); } }
+.neuro-transition { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none;
+  background: rgba(6,9,18,0.82); animation: nl-veil 0.6s ease forwards; }
+@keyframes nl-veil { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }

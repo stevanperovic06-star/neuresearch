@@ -4,6 +4,7 @@ import { MapContainer, TileLayer, CircleMarker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { ExternalLink } from "lucide-react";
 import { api } from "../api.js";
+import NeuroLoader from "../components/anim/NeuroLoader.jsx";
 
 export default function StudyDetail() {
   const { nctId } = useParams();
@@ -12,7 +13,7 @@ export default function StudyDetail() {
   const [orig, setOrig] = useState(false);
   useEffect(() => { api(`/api/studies/${nctId}`).then(setS).catch(() => setErr(true)); }, [nctId]);
   if (err) return <div className="container"><p>Studija nije pronađena ili podaci trenutno nisu dostupni.</p><Link to="/pretraga">Nazad na pretragu</Link></div>;
-  if (!s) return <div className="container muted">Učitavanje…</div>;
+  if (!s) return <NeuroLoader label="Učitavanje…" />;
   const pts = s.locations.filter((l) => l.lat != null && l.lon != null);
   const sm = s.summary;
   return (

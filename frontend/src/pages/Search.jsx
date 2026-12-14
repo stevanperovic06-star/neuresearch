@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { api } from "../api.js";
 import Icon from "../components/Icon.jsx";
 import { ROLES, AREAS, INTERESTS, CATEGORIES, PHASES, START, NOVELTY, SOURCE_TYPES, COUNTRIES } from "../data/text.js";
+import NeuroLoader, { NeuroTransition } from "../components/anim/NeuroLoader.jsx";
 
 const ALL_CATS = CATEGORIES.map((c) => c.id);
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
@@ -69,6 +70,7 @@ export default function Search() {
         <div className="progress"><div style={{ width: `${(step / 3) * 100}%` }} /></div>
       </div>
 
+      <NeuroTransition trigger={step} />
       {step === 1 && (
         <div className="card">
           <h2>Vaša uloga i bolest koja vas zanima</h2>
@@ -85,7 +87,7 @@ export default function Search() {
               <>
                 <input id="disease-q" className="input" placeholder="Počnite da kucate naziv bolesti" value={q} onChange={(e) => setQ(e.target.value)} />
                 {err && <p className="muted">Spisak bolesti trenutno nije dostupan. Pokušajte ponovo za nekoliko minuta.</p>}
-                {!groups && !err && <p className="muted">Učitavanje…</p>}
+                {!groups && !err && <NeuroLoader label="Učitavanje…" size={70} />}
                 <div className="list-box" role="listbox" aria-label="Bolesti">
                   {filtered.map((g) => (
                     <div key={g.category}>

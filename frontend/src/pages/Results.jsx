@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import { api } from "../api.js";
 import ResultCard from "../components/ResultCard.jsx";
 import Reveal from "../components/anim/Reveal.jsx";
+import NeuroLoader from "../components/anim/NeuroLoader.jsx";
 
 const FB = { study: "study", medicine: "medicine", article: "article" };
 
@@ -35,7 +36,7 @@ export default function Results() {
       <h1 style={{ fontSize: "2.2rem" }}>Rezultati: {state.label}</h1>
       <p><Link to="/pretraga">Promijeni pretragu</Link></p>
       {error && <div className="card">Rezultati trenutno nisu dostupni. Pokušajte ponovo za nekoliko minuta.</div>}
-      {!data && !error && <p className="muted">Učitavanje…</p>}
+      {!data && !error && <NeuroLoader label="Tražimo za vas…" />}
       {data && (
         <>
           <p className="disclaimer">{data.disclaimer}</p>

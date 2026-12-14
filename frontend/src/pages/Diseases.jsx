@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";
 import Reveal from "../components/anim/Reveal.jsx";
+import NeuroLoader from "../components/anim/NeuroLoader.jsx";
 
 export default function Diseases() {
   const [groups, setGroups] = useState(null);
@@ -11,7 +12,7 @@ export default function Diseases() {
     <div className="container">
       <h1 style={{ fontSize: "2.2rem" }}>Bolesti</h1>
       {err && <p className="muted">Spisak bolesti trenutno nije dostupan. Pokušajte ponovo za nekoliko minuta.</p>}
-      {!groups && !err && <p className="muted">Učitavanje…</p>}
+      {!groups && !err && <NeuroLoader label="Učitavanje…" />}
       {groups?.map((g) => (
         <Reveal as="section" className="section" key={g.category}>
           <h2>{g.category}</h2>

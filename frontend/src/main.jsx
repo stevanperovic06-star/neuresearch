@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import Layout from "./components/Layout.jsx";
+import NeuroLoader from "./components/anim/NeuroLoader.jsx";
 
 const Home = lazy(() => import("./pages/Home.jsx"));
 const Search = lazy(() => import("./pages/Search.jsx"));
@@ -25,7 +26,7 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
       <ScrollTop />
-      <Suspense fallback={<div className="container muted">Učitavanje…</div>}>
+      <Suspense fallback={<NeuroLoader label="Učitavanje…" />}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />

@@ -6,6 +6,7 @@ import { api } from "../api.js";
 import CountUp from "../components/anim/CountUp.jsx";
 import Reveal from "../components/anim/Reveal.jsx";
 import { INTEREST_SOURCE } from "../components/InterestList.jsx";
+import NeuroLoader from "../components/anim/NeuroLoader.jsx";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 ChartJS.defaults.color = "#A9B4C8";
@@ -33,7 +34,7 @@ export default function Disease() {
     api(`/api/stats/${slug}`).then(setStats).catch(() => {});
   }, [slug]);
   if (err) return <div className="container"><p>Bolest nije pronađena ili podaci trenutno nisu dostupni.</p><Link to="/bolesti">Nazad na bolesti</Link></div>;
-  if (!d) return <div className="container muted">Učitavanje…</div>;
+  if (!d) return <NeuroLoader label="Učitavanje…" />;
   const pi = d.public_interest;
   const trend = pi && pi.views_prev_30d ? Math.round(((pi.views_30d - pi.views_prev_30d) * 100) / pi.views_prev_30d) : null;
   return (
