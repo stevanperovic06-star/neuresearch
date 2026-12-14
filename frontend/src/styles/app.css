@@ -86,7 +86,6 @@ select option, select optgroup { background: #121a2e; color: #EAF0FA; }
 .disclaimer { border: 1px solid var(--border); border-radius: var(--radius-btn); padding: var(--s3) var(--s4); color: var(--text-muted); margin-bottom: var(--s5); }
 .footer { border-top: 1px solid var(--border); margin-top: var(--s8); padding: var(--s5) var(--s4); color: var(--text-muted); font-size: 0.85rem; }
 .footer p { max-width: 1040px; margin: 0 auto var(--s2); }
-.sparkline { display: block; }
 .trend-up { color: var(--cyan); } .trend-down { color: var(--amber); }
 .chart-box { position: relative; height: 280px; }
 .map { height: 260px; border-radius: var(--radius-btn); overflow: hidden; }

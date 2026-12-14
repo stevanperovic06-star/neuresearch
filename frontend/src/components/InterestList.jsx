@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
-import Sparkline from "./Sparkline.jsx";
 import CountUp from "./anim/CountUp.jsx";
 
 export const INTEREST_SOURCE = "Prema broju pregleda članaka na Wikipediji (engleski jezik), posljednjih 30 dana. Pokazuje interesovanje javnosti, ne učestalost bolesti.";
@@ -21,7 +20,6 @@ export default function InterestList({ items }) {
             <Link to={`/pretraga?bolest=${it.slug}`} className="card" style={{ display: "flex", gap: 16, alignItems: "center", textDecoration: "none", color: "inherit", padding: "12px 24px" }}>
               <span className="muted" style={{ width: 24 }}>{i + 1}.</span>
               <span style={{ flex: 1 }}>{it.name_me}</span>
-              <Sparkline values={it.history} />
               <span style={{ minWidth: 76, textAlign: "right" }}><CountUp value={it.views_30d} /></span>
               <Trend pct={it.trend_percent} />
             </Link>

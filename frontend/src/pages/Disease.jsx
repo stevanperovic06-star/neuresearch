@@ -6,7 +6,6 @@ import { api } from "../api.js";
 import CountUp from "../components/anim/CountUp.jsx";
 import Reveal from "../components/anim/Reveal.jsx";
 import { INTEREST_SOURCE } from "../components/InterestList.jsx";
-import Sparkline from "../components/Sparkline.jsx";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip);
 ChartJS.defaults.color = "#A9B4C8";
