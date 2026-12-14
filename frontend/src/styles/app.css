@@ -123,3 +123,14 @@ select option, select optgroup { background: #121a2e; color: #EAF0FA; }
 .neuro-transition { position: fixed; inset: 0; z-index: 15; display: grid; place-items: center; pointer-events: none;
   background: rgba(6,9,18,0.82); animation: nl-veil 0.6s ease forwards; }
 @keyframes nl-veil { 0% { opacity: 0; } 15%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.neuro-head { height: 100%; justify-content: center; padding: var(--s3); }
+.neuro-head svg { width: 100%; height: calc(100% - 40px); }
+.neuro-loader .nl-links { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 5 5; opacity: 0; }
+.neuro-head.stage-0 .nl-nerve { stroke: var(--amber); opacity: 1; }
+.neuro-head.stage-1 .nl-brain { fill: rgba(139,124,255,0.35); stroke: var(--violet); }
+.neuro-head.stage-2 .nl-links { opacity: 0.9; }
+.neuro-head.stage-2 .live .nl-links { animation: nl-flow 0.8s linear infinite; }
+.neuro-head.stage-3 .nl-nerve { opacity: 1; }
+.neuro-head.stage-3 .nl-head { stroke-width: 2.4; opacity: 1; }
+@keyframes nl-flow { to { stroke-dashoffset: -20; } }
+.waking .neuro-loader { padding: 0; }

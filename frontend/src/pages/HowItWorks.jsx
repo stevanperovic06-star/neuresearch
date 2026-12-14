@@ -1,10 +1,9 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
 import { api } from "../api.js";
 import Reveal from "../components/anim/Reveal.jsx";
+import { NeuroHead } from "../components/anim/NeuroLoader.jsx";
 
-const Neuron3D = lazy(() => import("../three/Neuron3D.jsx"));
-const FOCUS = ["dendrites", "soma", "axon", "synapse"];   // činjenice -> dendriti, pravila -> soma, zaključivanje -> akson, objašnjenje -> sinapsa
 
 function Step({ index, title, text, onActive }) {
   const ref = useRef(null);
@@ -23,17 +22,12 @@ const STEPS = [
 export default function HowItWorks() {
   const [rules, setRules] = useState(null);
   const [active, setActive] = useState(0);
-  const reduce = useReducedMotion();
   useEffect(() => { api("/api/rules").then(setRules).catch(() => setRules([])); }, []);
   return (
     <div className="container">
       <h1 style={{ fontSize: "2.2rem" }}>Kako radi</h1>
       <div className="story">
-        {!reduce && (
-          <div className="story-3d" aria-hidden="true">
-            <Suspense fallback={<div className="pulse" />}><Neuron3D focus={FOCUS[active]} /></Suspense>
-          </div>
-        )}
+        <div className="story-3d"><NeuroHead stage={active} /></div>
         <div>{STEPS.map(([t, d], i) => <Step key={t} index={i} title={t} text={d} onActive={setActive} />)}</div>
       </div>
       <Reveal className="section"><h2>Klasifikacija bolesti</h2>

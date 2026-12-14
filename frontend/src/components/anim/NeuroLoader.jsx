@@ -34,6 +34,35 @@ export default function NeuroLoader({ label, size = 120 }) {
   );
 }
 
+// Glava za „Kako radi“: svaki korak priče ističe drugi dio crteža.
+const LINKS = "M68 82 L88 64 L112 54 L142 58 L164 80 L152 108 L126 90 L100 96 L76 106 L68 82 M88 64 L100 96 L112 54 L126 90 L142 58 M126 90 L134 118 L152 108";
+const CAPTIONS = ["Činjenice ulaze", "Pravila u bazi znanja", "Zaključivanje povezuje", "Objašnjenje izlazi"];
+
+export function NeuroHead({ stage }) {
+  const reduce = useReducedMotion();
+  const flow = stage === 0 ? "1;0" : "0;1";   // prvi korak: impulsi ulaze (naviše); posljednji: izlaze (naniže)
+  return (
+    <div className={`neuro-loader neuro-head stage-${stage}`}>
+      <svg viewBox="0 0 220 260" className={reduce ? "" : "live"} aria-hidden="true">
+        <path d={HEAD} className="nl-head" />
+        <path d={BRAIN} className="nl-brain" />
+        {FOLDS.map((d) => <path key={d} d={d} className="nl-fold" />)}
+        <ellipse cx="156" cy="132" rx="17" ry="11" className="nl-brain" />
+        <path d={NERVE} className="nl-nerve" />
+        <path d={LINKS} className="nl-links" />
+        {NODES.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" className="nl-node" style={{ animationDelay: `${(i * 0.13) % 1.2}s` }} />)}
+        {!reduce && (stage === 0 || stage === 3) && [0, 0.5, 1].map((delay) => (
+          <circle key={`${stage}-${delay}`} r="4.5" className="nl-impulse" opacity="0">
+            <set attributeName="opacity" to="1" begin={`${delay}s`} />
+            <animateMotion dur="1.5s" begin={`${delay}s`} repeatCount="indefinite" path={NERVE} keyPoints={flow} keyTimes="0;1" calcMode="linear" />
+          </circle>
+        ))}
+      </svg>
+      <span className="muted">{CAPTIONS[stage]}</span>
+    </div>
+  );
+}
+
 // Kratki prelaz (0,6 s) kad se promijeni ekran ili korak pretrage; ne blokira klikove.
 export function NeuroTransition({ trigger }) {
   const reduce = useReducedMotion();

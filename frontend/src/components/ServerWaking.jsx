@@ -1,7 +1,7 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { onWaking } from "../api.js";
 
-const Neuron3D = lazy(() => import("../three/Neuron3D.jsx"));
+import NeuroLoader from "./anim/NeuroLoader.jsx";
 
 // Prikazuje se kad prvi zahtjev traje duže od 3 s.
 export default function ServerWaking() {
@@ -10,9 +10,7 @@ export default function ServerWaking() {
   if (!waking) return null;
   return (
     <div role="status" className="card waking">
-      <Suspense fallback={<div className="pulse" aria-hidden="true" />}>
-        <Neuron3D small />
-      </Suspense>
+      <NeuroLoader size={56} />
       <div><strong>Budimo server…</strong><div className="muted small">Prvo učitavanje može trajati do jednog minuta.</div></div>
     </div>
   );
